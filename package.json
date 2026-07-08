@@ -1,0 +1,27 @@
+
+{
+  "name": "my-markdown-theme",
+  "displayName": "My Markdown Theme",
+  "description": "Global Markdown Preview CSS",
+  "version": "1.0.0",
+  "publisher": "jungeden",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jungeden/markdown_global_style"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "contributes": {
+    "markdown.previewStyles": [
+      "./style.css"
+    ],
+    "markdown.previewScripts": [
+      "./style.js"
+    ]
+  }
+}

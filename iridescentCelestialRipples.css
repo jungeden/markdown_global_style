@@ -1,0 +1,518 @@
+:root {
+  --bg-color: #e1edf6;
+  --main-text-color: #849ac0;
+  --border-color: #787c49;
+
+  --h1-text: #abc0f6;
+  --h2-text: #c7d6f7;
+  --h3-text: #d5d9f2;
+  --h4-text: #e4e2f8;
+  --h5-text: #bddae3;
+  --h6-text: #a8b6da;
+
+  --selection-bg: #efd0e7;
+  --selection-text-color: #0097d0;
+
+  --code-bg: #a8b6da;
+  --code-text-color: #eeecfa;
+  --code-border-color: #849ac0;
+
+  --pre-bg: #eeecfa;
+  --pre-border-color: #5ebfe0;
+
+  --a-text-color: #4cbad5;
+  --a-hover-text-color: #a8b6da;
+  --a-visited-text-color: #efd0e7;
+
+  --strong-text-color: #abc0f6;
+  --em-text-color: #acccd0;
+  /* --em-text-color: #bddae3; */
+
+  --quote-bg: #e4ded7;
+  --quote-text-color: #0096a5;
+  --quote-border-color: #0096a5;
+  --quote-border-left: #5ebfe0;
+
+  --ul1-text-color: #5ebfe0;
+  --ul2-text-color: #abc0f6;
+  --ul3-text-color: #efd0e7;
+  --ul4-text-color: #d5d9f2;
+  --ul-content-color: #e4e2f8;
+  --ul-content-border-color: #849ac0;
+
+  --checkbox-accent-color: #abc0f6;
+
+  --t-head-bg: #c7d6f7;
+  --t-even-bg: #d5d9f2;
+  --t-odd-bg: #e0eaf9;
+  --t-hover-bg: #a8b6da;
+  --t-hover-text-color: #e4ded7;
+}
+
+/* 
+ * ==========================================
+ * 1. Base & Typography
+ * ==========================================
+ */
+html,
+body {
+  background-color: var(--bg-color);
+  color: var(--main-text-color);
+
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  line-height: 1.8;
+  font-size: 16px;
+  padding: 24px;
+  word-wrap: break-word;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-text-color);
+  /* color: #d0c29b; */
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1.2em;
+}
+
+/* 
+ * ==========================================
+ * 2. Headings
+ * ==========================================
+ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  /* color: var(--main-text-color); */
+  font-weight: 800;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  line-height: 1.3;
+  -webkit-text-stroke: 0.6px #849ac0; /* ♠︎ 외곽선 적용 */
+}
+
+h1 {
+  color: var(--h1-text);
+  font-size: 2.25em;
+  border-bottom: 2px solid #42401d;
+  padding-bottom: 0.3em;
+}
+
+h2 {
+  color: var(--h2-text);
+
+  font-size: 1.75em;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.3em;
+}
+
+h3 {
+  color: var(--h3-text);
+
+  font-size: 1.5em;
+}
+
+h4 {
+  color: var(--h4-text);
+  /* -webkit-text-stroke: 1px var(--main-text-color); ♠︎ 외곽선 적용 */
+
+  font-size: 1.25em;
+}
+h5 {
+  color: var(--h5-text);
+
+  font-size: 1.1em;
+}
+h6 {
+  font-size: 1em;
+  color: var(--h6-text);
+
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* 
+ * ==========================================
+ * 3. Links & Text Formatting
+ * ==========================================
+ */
+a {
+  color: var(--a-text-color);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: all 0.2s ease-in-out;
+}
+
+a:hover {
+  color: var(--a-hover-text-color);
+  /* border-bottom: 1px solid var(--sub-text-color); */
+}
+
+a:visited {
+  opacity: 0.8;
+  color: var(--a-visited-text-color);
+}
+
+strong {
+  font-weight: 800;
+  color: var(--strong-text-color);
+  /* color: #5b786d; */
+}
+
+em {
+  font-style: italic;
+  opacity: 0.9;
+  /* color: #d0c29b; */
+  /* color: #c1c0ab; */
+  color: var(--em-text-color);
+}
+
+del {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* 
+ * ==========================================
+ * 4. Code & Preformatted Text
+ * ==========================================
+ */
+code {
+  /* background-color: #5b786d; */
+  /* background-color: #c1c0ab; */
+  background-color: var(--code-bg);
+  /* color: #5b786d; */
+  /* color: #d0c29b; */
+  color: var(--code-text-color);
+  padding: 0.2em 0.4em;
+  font-size: 0.9em;
+  font-weight: 600;
+  border-radius: 3px;
+  font-family:
+    "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+  border: 1px solid var(--code-border-color);
+}
+
+pre {
+  background-color: var(--pre-bg);
+  /* background-color: var(--code-bg); */
+  border: 1px solid var(--pre-border-color);
+  border-radius: 10px;
+  padding: 1.2em;
+  overflow-x: auto;
+  line-height: 1.5;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+pre code {
+  background: transparent;
+  color: var(--main-text-color);
+  padding: 0;
+  font-weight: normal;
+  border-radius: 0;
+  border: 0;
+}
+
+/* Extension-specific code blocks styling (Left border highlight) */
+pre code.language-javascript,
+pre code.language-js,
+pre code.language-ts {
+  border-left: 3px solid var(--main-text-color);
+  padding-left: 10px;
+}
+pre code.language-python,
+pre code.language-py {
+  border-left: 3px solid var(--main-text-color);
+  padding-left: 10px;
+}
+pre code.language-html,
+pre code.language-css {
+  border-left: 3px solid var(--main-text-color);
+  padding-left: 10px;
+}
+pre code.language-json {
+  border-left: 3px solid var(--accent-1);
+  padding-left: 10px;
+}
+pre code.language-bash,
+pre code.language-sh {
+  border-left: 3px solid var(--main-text-color);
+  padding-left: 10px;
+}
+
+/* 
+ * ==========================================
+ * 5. Blockquotes
+ * ==========================================
+ */
+blockquote {
+  background-color: var(--quote-bg);
+  color: var(--quote-text-color);
+  margin: 1.5em 0;
+  padding: 0.8em 1.2em;
+  border-radius: 0 10px 10px 0;
+  font-style: italic;
+  opacity: 0.9;
+  /* border: 1px solid #787c49; */
+
+  border: 1px solid var(--quote-border-color);
+  border-left: 5px solid var(--quote-border-left);
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* 
+ * ==========================================
+ * 6. Lists & Checkboxes
+ * ==========================================
+ */
+
+ul,
+ol {
+  padding-left: 2em;
+  margin-bottom: 1.2em;
+}
+
+ul {
+  /* list-style-type: "♠︎ "; */
+  list-style: none;
+  padding-left: 20px;
+  color: var(--ul1-text-color);
+  /* list-style-type: "♠︎♣︎♥︎♦︎ "; */
+  /* list-style-type: "❖ "; */
+  /* list-style-type: "♢ "; */
+}
+ul ul {
+  /* list-style-type: "♢ "; */
+  list-style: none;
+  padding-left: 20px;
+  color: var(--ul2-text-color);
+
+  /* list-style-type: "✦ "; */
+  /* list-style-type: "♤♧♡♢ "; */
+  /* list-style-type: "★ "; */
+  /* list-style-type: "↳ "; */
+  /* list-style-type: "☆ "; */
+}
+ul ul ul {
+  /* list-style-type: "♣︎ "; */
+  list-style: none;
+  padding-left: 20px;
+  color: var(--ul3-text-color);
+
+  /* list-style-type: "↪︎ "; */
+  /* list-style-type: "✦ "; */
+  /* list-style-type: "◆♦︎♤ "; */
+  /* list-style-type: "☻☺︎ "; */
+  /* color: #c6c6e5; */
+}
+ul ul ul ul {
+  /* list-style-type: "♡ "; */
+  list-style: none;
+  padding-left: 20px;
+  color: var(--ul4-text-color);
+  -webkit-text-stroke: 0.2px #a8b6da; /* ♠︎ 외곽선 적용 */
+
+  /* list-style-type: "✦ "; */
+  /* list-style-type: "✲ "; */
+
+  /* background-color: #e0dbce;
+  width: 90%;
+  height: 30%;
+  border-radius: 3px;
+  padding: 1px;
+  margin: 1px; */
+}
+ul li {
+  position: relative;
+}
+
+ul > li::before {
+  content: "♠︎";
+  /* font-weight: bold; */
+
+  position: absolute;
+  left: -20px; /* 글자 왼쪽으로 기호 이동 */
+
+  /* ♠︎ 안쪽 채우기 색상 (예: 흰색) */
+  /* color: var(--ul-content-color); */
+
+  -webkit-text-stroke: 1px #0097d0; /* ♠︎ 외곽선 적용 */
+}
+
+ul ul > li::before {
+  /* content: "♢";
+  font-weight: 900; */
+
+  content: "♦︎";
+  /* font-weight: bold; */
+}
+ul ul ul > li::before {
+  content: "♣︎";
+  /* font-weight: bold; */
+}
+ul ul ul ul > li::before {
+  /* content: "♡";
+  font-weight: 900; */
+
+  content: "♥︎";
+  /* font-weight: bold; */
+}
+
+ol {
+  color: var(--ul1-text-color);
+
+  list-style-type: decimal-leading-zero;
+}
+ol ol {
+  color: var(--ul2-text-color);
+  list-style-type: lower-latin;
+}
+ol ol ol {
+  color: var(--ul3-text-color);
+  list-style-type: lower-roman;
+}
+
+li {
+  margin-bottom: 0.4em;
+}
+
+li::marker {
+  font-weight: bold;
+}
+
+/* Task lists (Checkboxes) */
+input[type="checkbox"] {
+  accent-color: var(--checkbox-accent-color);
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: 0.5em;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+/* 
+ * ==========================================
+ * 7. Tables
+ * ==========================================
+ */
+table {
+  /* border-collapse: collapse; */
+  /* border: 1px soild #5e5f8b; */
+  width: 100%;
+  margin: 2em 0;
+  font-size: 0.95em;
+  border-radius: 10px;
+  overflow: hidden;
+  /* border: 0; */
+  /* box-shadow: 0 0 0 1px var(--border-color); */
+}
+
+/* tr {
+  border-radius: 10px;
+  border: 1px soild #5e5f8b;
+} */
+thead {
+  background-color: var(--t-head-bg);
+}
+
+th,
+td {
+  /* border: 1px solid var(--border-color); */
+  /* border-radius: 10px; */
+  padding: 0.8em 1em;
+  text-align: left;
+}
+
+th {
+  font-weight: 700;
+  /* color: var(--accent-1); */
+  text-transform: uppercase;
+  font-size: 0.9em;
+  letter-spacing: 0.5px;
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--t-even-bg);
+  /* opacity: 0.6; */
+  /* color: #42401d; */
+}
+tbody tr:nth-child(odd) {
+  background-color: var(--t-odd-bg);
+  /* opacity: 0.6; */
+  /* color: #42401d; */
+}
+
+tbody tr:hover {
+  background-color: var(--t-hover-bg);
+  color: var(--t-hover-text-color);
+  transition: background-color 0.2s;
+}
+
+/* 
+ * ==========================================
+ * 8. Media & Misc
+ * ==========================================
+ */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  margin: 1em 0;
+}
+
+hr {
+  border: none;
+  border-top: 2px dashed var(--hr);
+  margin: 2.5em 0;
+  /* opacity: 0.6; */
+}
+
+kbd {
+  background-color: var(--code-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  box-shadow: 0 2px 0 var(--border-color);
+  color: var(--main-text-color);
+  font-family: inherit;
+  font-size: 0.85em;
+  padding: 0.2em 0.5em;
+}
+
+/* 
+ * ==========================================
+ * 9. Scrollbar Customization
+ * ==========================================
+ */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+  border: 2px solid var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-accent-text-color);
+}

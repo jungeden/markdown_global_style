@@ -1,0 +1,1292 @@
+:root {
+  /* --bg-color: #e1edf6; */
+  /* --bg-color: #202020; */
+
+  --bg-color: #2a2a2b;
+  /* --bg-color: #2f3031; */
+
+  /* --main-text-color: #849ac0; */
+  /* --main-text-color: #e4ded7; */
+  --main-text-color: #e1edf6;
+  --border-color: #e4e2f8;
+
+  --h1-text-color: #abc0f6;
+  --h1-text-shadow-secode: var(--pre-bg);
+  --h1-text-shadow-third: var(--pre-label-light-pink);
+
+  --h2-text-color: #c7d6f7;
+  --h3-text-color: #d5d9f2;
+  --h4-text-color: #e4e2f8;
+  --h5-text-color: #bddae3;
+  --h6-text-color: #a8b6da;
+
+  --h-strong-text-color: var(--h1-text-shadow-third);
+  --h-border-color: #eeecfa;
+  --h-outline-text-color: #eeecfa;
+
+  --h-blockquote-text-shadow-secode: var(--bg-color);
+  --h-blockquote-text-shadow-third: #4cbad5;
+  /* --h1-blockquote-text-color: ;
+  --h2-blockquote-text-color:;
+  --h3-blockquote-text-color:;
+  --h4-blockquote-text-color:;
+  --h5-blockquote-text-color:;
+  --h6-blockquote-text-color:; */
+
+  --selection-bg: #efd0e7;
+  --selection-text-color: #0097d0;
+  --selection-border-color: #c7d6f7;
+
+  /* --code-bg: #a8b6da;
+  --code-text-color: #eeecfa;
+  --code-border-color: #849ac0; */
+
+  /* --code-bg: #2f3031;
+  --code-text-color: #efd0e7;
+  --code-border-color: #e4e2f8; */
+
+  /* --code-bg: #e4e2f8;
+  --code-text-color: #202020;
+  --code-border-color: #202020; */
+
+  /* --code-bg: #e4e2f8;
+  --code-text-color: #efd0e7;
+  --code-border-color: #202020; */
+
+  /* --code-bg: #e4e2f8;
+  --code-text-color: #202020;
+  --code-border-color: #efd0e7; */
+
+  --code-bg: #202020;
+  --code-text-color: #efd0e7;
+  --code-border-color: #efd0e7;
+
+  /* --pre-bg: #eeecfa;
+  --pre-border-color: #5ebfe0;
+  --pre-text-color: #849ac0; */
+
+  --pre-bg: #2f3031;
+  --pre-border-color: #2a2a2b;
+  --pre-text-color: #eeecfa;
+
+  --pre-label-dark: #2a2a2b;
+  --pre-label-light-pink: #efd0e7;
+  --pre-label-light-blue: #5ebfe0;
+  --pre-label-light-purple: #abc0f6;
+  --pre-label-light: #e4ded7;
+
+  --a-text-color: #4cbad5;
+  --a-hover-text-color: #a8b6da;
+  --a-visited-text-color: #efd0e7;
+
+  --strong-text-color: #abc0f6;
+  /* --i-text-color: #acccd0; */
+  --i-text-color: #bddae3;
+
+  --blockquote-bg: #e4ded7;
+  --blockquote-text-color: #0096a5;
+  --blockquote-border-color: #0096a5;
+  --blockquote-border-left: #5ebfe0;
+
+  --del-line-color: #4cbad5;
+
+  /* --li1-text-color: #e1edf6; */
+  /* --li1-text-color: #e4ded7; */
+  /* --li1-text-color: #5ebfe0; */
+  /* --li1-text-color: #efd0e7; */
+  /* --li1-text-color: #5ebfe0; */
+  /* --li3-text-color: #849ac0; */
+  /* --li4-text-color: #b6b1d2; */
+
+  /* li_1 */
+  /* --li1-text-color: #abc0f6;
+  --li2-text-color: #efd0e7;
+  --li3-text-color: #d5d9f2;
+  --li4-text-color: #849ac0; */
+
+  /* li_2 */
+  /* --li1-text-color: #849ac0;
+  --li2-text-color: #abc0f6;
+  --li3-text-color: #efd0e7;
+  --li4-text-color: #d5d9f2; */
+
+  /* li_3 */
+  --li1-text-color: #e4ded7;
+  --li2-text-color: #abc0f6;
+  --li3-text-color: #efd0e7;
+  --li4-text-color: #d5d9f2;
+
+  --li1-blockquote-text-color: #849ac0;
+  --li2-blockquote-text-color: #b6b1d2;
+  --li3-blockquote-text-color: #5ebfe0;
+  --li4-blockquote-text-color: #a4c5bf;
+
+  --li-bg: #312f31;
+
+  --ul-content-color: #e4e2f8;
+  /* --ul-content-border-color: #e1edf6; */
+  /* --ul-content-border-color: #849ac0; */
+
+  --checkbox-accent-color: #abc0f6;
+
+  --t-head-bg: #c7d6f7;
+  --t-head-text-color: #849ac0;
+  --t-text-color: #b6b1d2;
+  --t-even-bg: #d5d9f2;
+  --t-odd-bg: #e0eaf9;
+  --t-hover-bg: #a8b6da;
+  --t-hover-text-color: #e4ded7;
+
+  --hr: #e4ded7;
+
+  --post-text-color: var(--main-text-color);
+
+  --font-body:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  --font-h: hahmlet;
+  --font-h1: 바른공군체;
+  --font-a: gugi;
+  --font-em: 나눔바른펜;
+  --font-code: monospace;
+  --font-pre:
+    "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+  --font-blockquote: hahmlet;
+  --font-li: square;
+}
+
+/* 
+ * ==========================================
+ * 1. Base & Typography
+ * ==========================================
+ */
+html,
+body {
+  background-color: var(--bg-color);
+  color: var(--main-text-color);
+
+  font-family: var(--font-body);
+  /* font-family: MyHandwriting; */
+  line-height: 1.8;
+  font-size: 16px;
+  padding: 24px;
+  word-wrap: break-word;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-text-color);
+  border-radius: 10%;
+  border: 1px soild var(--selection-border-color);
+  /* color: #d0c29b; */
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1.2em;
+  --post-text-color: var(--main-text-color);
+  --post-bg: var(--bg-color);
+}
+
+/* 
+ * ==========================================
+ * 2. Headings
+ * ==========================================
+ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  /* color: var(--main-text-color); */
+  font-weight: 800;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  line-height: 1.3;
+  /* font-family: gugi; */
+  --h-font: var(--font-h);
+  --post-font: var(--h-font);
+  font-family: var(--h-font);
+  /* font-weight: 900; */
+  color: var(--h-text-color);
+  --post-blockquote-text-color: var(--h-blockquote-text-color);
+  /* font-family: square; */
+  /* text-shadow: 4px 4px 0 #ffffff; */
+  /* text-shadow:
+    -3px 0 var(--h-outline-text-color),
+    3px 0 var(--h-outline-text-color),
+    0 -3px var(--h-outline-text-color),
+    0 3px var(--h-outline-text-color),
+    -2.1px -2.1px var(--h-outline-text-color),
+    2.1px -2.1px var(--h-outline-text-color),
+    -2.1px 2.1px var(--h-outline-text-color),
+    2.1px 2.1px var(--h-outline-text-color),
+    -2.8px -1px var(--h-outline-text-color),
+    -2.8px 1px var(--h-outline-text-color),
+    2.8px -1px var(--h-outline-text-color),
+    2.8px 1px var(--h-outline-text-color),
+    -1px -2.8px var(--h-outline-text-color),
+    1px -2.8px var(--h-outline-text-color),
+    -1px 2.8px var(--h-outline-text-color),
+    1px 2.8px var(--h-outline-text-color); */
+
+  /* -webkit-text-stroke: 10px #e1edf664; */
+  /* -webkit-text-stroke: 1px var(--h-border-color); */
+}
+
+h1 strong {
+  color: var(--h1-text-shadow-third);
+  text-shadow:
+    2.5px 2.5px 0px var(--h1-text-shadow-secode),
+    4px 4px 0px var(--h1-text-color);
+  text-transform: uppercase;
+}
+h2 strong,
+h3 strong,
+h4 strong,
+h5 strong,
+h6 strong {
+  font-weight: 900;
+  text-shadow: 0 0 0 black;
+  color: var(--h-strong-text-color);
+  text-transform: uppercase;
+}
+
+h1 em {
+  font-family: var(--font-h1);
+  opacity: 1;
+}
+h2 em,
+h3 em,
+h4 em,
+h5 em,
+h6 em {
+  font-family: var(--font-h);
+  opacity: 1;
+}
+
+h1 {
+  --h-font: var(--font-h1);
+  --h-text-color: var(--h1-text-color);
+  --h-blockquote-text-color: var(--h1-blockquote-text-color);
+  font-size: 3em;
+  /* font-size: 2.25em; */
+  border-bottom: 2px solid var(--h1-text-color);
+  padding-bottom: 0.3em;
+  text-shadow:
+    2.5px 2.5px 0px var(--pre-bg),
+    4px 4px 0px var(--pre-label-light-pink);
+}
+
+h2 {
+  --h-text-color: var(--h2-text-color);
+  --h-blockquote-text-color: var(--h2-blockquote-text-color);
+
+  font-size: 2em;
+  border-bottom: 1.5px solid var(--h2-text-color);
+  padding-bottom: 0.3em;
+}
+
+h3 {
+  --h-text-color: var(--h3-text-color);
+  --h-blockquote-text-color: var(--h3-blockquote-text-color);
+
+  font-size: 1.5em;
+}
+
+h4 {
+  --h-text-color: var(--h4-text-color);
+  /* -webkit-text-stroke: 1px var(--main-text-color); ♠︎ 외곽선 적용 */
+  --h-blockquote-text-color: var(--h4-blockquote-text-color);
+
+  font-size: 1.25em;
+}
+h5 {
+  --h-text-color: var(--h5-text-color);
+  --h-blockquote-text-color: var(--h5-blockquote-text-color);
+
+  font-size: 1.1em;
+}
+h6 {
+  font-size: 1em;
+  --h-text-color: var(--h6-text-color);
+  --h-blockquote-text-color: var(--h6-blockquote-text-color);
+
+  /* text-transform: uppercase; */
+  letter-spacing: 1px;
+}
+
+/* 
+ * ==========================================
+ * 3. Links & Text Formatting
+ * ==========================================
+ */
+a {
+  color: var(--a-text-color);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: all 0.2s ease-in-out;
+  font-weight: bold;
+  font-family: var(--font-a);
+  --post-text-color: var(--a-text-color);
+  --post-bg: var(--bg-color);
+  --post-font: var(--font-a);
+}
+
+a:hover {
+  --a-text-color: var(--a-hover-text-color);
+  /* border-bottom: 1px solid var(--sub-text-color); */
+}
+
+a:visited {
+  opacity: 0.8;
+  --a-text-color: var(--a-visited-text-color);
+}
+
+strong {
+  --strong-text-border: var(--post-text-color);
+  --strong-text-color: var(--post-bg);
+
+  color: var(--strong-text-color);
+  /* 3px */
+  /* text-shadow:
+    -3px 0 var(--strong-text-border),
+    3px 0 var(--strong-text-border),
+    0 -3px var(--strong-text-border),
+    0 3px var(--strong-text-border),
+    -2.1px -2.1px var(--strong-text-border),
+    2.1px -2.1px var(--strong-text-border),
+    -2.1px 2.1px var(--strong-text-border),
+    2.1px 2.1px var(--strong-text-border),
+    -2.8px -1px var(--strong-text-border),
+    -2.8px 1px var(--strong-text-border),
+    2.8px -1px var(--strong-text-border),
+    2.8px 1px var(--strong-text-border),
+    -1px -2.8px var(--strong-text-border),
+    1px -2.8px var(--strong-text-border),
+    -1px 2.8px var(--strong-text-border),
+    1px 2.8px var(--strong-text-border); */
+  text-shadow:
+  /* 상하좌우 메인 4방향 (2px) */
+    -2px 0 var(--strong-text-border),
+    2px 0 var(--strong-text-border),
+    0 -2px var(--strong-text-border),
+    0 2px var(--strong-text-border),
+    /* 대각선 4방향 (정확한 원형을 위해 1.4px로 보정) */ -1.4px -1.4px
+      var(--strong-text-border),
+    1.4px -1.4px var(--strong-text-border),
+    -1.4px 1.4px var(--strong-text-border),
+    1.4px 1.4px var(--strong-text-border),
+    -1.8px -0.7px var(--strong-text-border),
+    1.8px -0.7px var(--strong-text-border),
+    -1.8px 0.7px var(--strong-text-border),
+    1.8px 0.7px var(--strong-text-border),
+    -0.7px -1.2px var(--strong-text-border),
+    0.7px -1.2px var(--strong-text-border),
+    -0.7px 1.2px var(--strong-text-border),
+    0.7px 1.2px var(--strong-text-border);
+
+  margin: 0 2px 0 2px;
+}
+
+strong code {
+  /* --strong-text-border: var(--code-text-color); */
+  color: var(--code-text-color);
+  font-weight: 900;
+  font-size: large;
+  text-shadow: 0 0 0 black;
+  border: 2px solid var(--code-border-color);
+  /* text-shadow:
+    -3px 0 var(--strong-text-border),
+    3px 0 var(--strong-text-border),
+    0 -3px var(--strong-text-border),
+    0 3px var(--strong-text-border),
+    -2.1px -2.1px var(--strong-text-border),
+    2.1px -2.1px var(--strong-text-border),
+    -2.1px 2.1px var(--strong-text-border),
+    2.1px 2.1px var(--strong-text-border),
+    -2.8px -1px var(--strong-text-border),
+    -2.8px 1px var(--strong-text-border),
+    2.8px -1px var(--strong-text-border),
+    2.8px 1px var(--strong-text-border),
+    -1px -2.8px var(--strong-text-border),
+    1px -2.8px var(--strong-text-border),
+    -1px 2.8px var(--strong-text-border),
+    1px 2.8px var(--strong-text-border); */
+}
+
+blockquote strong {
+  font-weight: 600;
+}
+
+/* thead strong {
+  color: var(--t-head-bg);
+}
+tbody tr:nth-child(even) strong {
+  color: var(--t-even-bg);
+}
+
+tbody tr:nth-child(odd) strong {
+  color: var(--t-odd-bg);
+} */
+
+em {
+  font-style: italic;
+  opacity: 0.8;
+  /* color: #d0c29b; */
+  /* color: #c1c0ab; */
+
+  --em-text-color: var(--post-text-color);
+  --post-text-color: var(--em-text-color);
+  --post-bg: var(--bg-color);
+  font-weight: bold;
+  /* font-family: gugi; */
+  /* --font-em: var(--post-font); */
+  font-family: var(--font-em);
+}
+em:not(strong em, ul em, ol em, table em, blockquote em) {
+  --post-text-color: var(--i-text-color);
+}
+/* em:not(h1 em, h2 em, h3 em, h4 em, h5 em, h6 em, ) {
+  --post-font: var(--font-i);
+} */
+del {
+  text-decoration: line-through var(--del-line-color);
+  /* text-decoration-line: line-through;
+  text-decoration-color: #4cbad5; */
+
+  opacity: 0.6;
+}
+
+/* 
+ * ==========================================
+ * 4. Code & Preformatted Text
+ * ==========================================
+ */
+
+/* 외각선/strong으로 */
+/* code {
+  background-color: transparent;
+  color: var(--code-text-color);
+  padding: 0.2em 0.4em;
+  font-size: 1em;
+  text-align: center;
+  font-weight: 700;
+  font-family: 바른공군체;
+  text-shadow:
+    -3px 0 var(--code-border-color),
+    3px 0 var(--code-border-color),
+    0 -3px var(--code-border-color),
+    0 3px var(--code-border-color),
+    -2.1px -2.1px var(--code-border-color),
+    2.1px -2.1px var(--code-border-color),
+    -2.1px 2.1px var(--code-border-color),
+    2.1px 2.1px var(--code-border-color),
+    -2.8px -1px var(--code-border-color),
+    -2.8px 1px var(--code-border-color),
+    2.8px -1px var(--code-border-color),
+    2.8px 1px var(--code-border-color),
+    -1px -2.8px var(--code-border-color),
+    1px -2.8px var(--code-border-color),
+    -1px 2.8px var(--code-border-color),
+    1px 2.8px var(--code-border-color);
+  border: 0;
+  opacity: 0.9;
+} */
+code {
+  background-color: var(--code-bg);
+  color: var(--code-text-color);
+  border: 1.5px solid var(--code-border-color);
+  border-radius: 4px;
+  font-weight: bold;
+  font-family: var(--font-code);
+  opacity: 0.8;
+  /* background-color: #5b786d; */
+  /* background-color: #c1c0ab; */
+  /* background-color: var(--code-bg); */
+  /* color: #5b786d; */
+  /* color: #d0c29b; */
+  /* border-radius: 4px; */
+  /* font-family:
+    "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace; */
+  /* font-family: gasoek one; */
+  /* border: 1px solid var(--code-border-color); */
+  /* -webkit-text-stroke: 0.8px var(--code-border-color); */
+}
+
+pre {
+  position: relative;
+  background-color: var(--pre-bg);
+  /* background-color: var(--code-bg); */
+  border: 1px solid var(--pre-border-color);
+
+  padding: 1.2em;
+  overflow-x: auto;
+  line-height: 1.5;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+}
+
+pre code {
+  background: transparent;
+  color: var(--pre-text-color);
+  padding: 0;
+  font-weight: normal;
+  -webkit-text-stroke: 0;
+  font-family: var(--font-pre);
+
+  font-size: 0.8em;
+  border: 0;
+  border-radius: 10px;
+  text-shadow: 0 0 0 transparent;
+}
+pre::before,
+pre::after {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 3px;
+  opacity: 0.9;
+  z-index: 10;
+}
+
+pre::before {
+  content: "Source";
+  right: 61px;
+  color: var(--pre-label-light);
+  background-color: var(--pre-label-dark);
+  border: 1px solid var(--pre-label-light);
+}
+pre::after {
+  content: "Code";
+  color: var(--pre-label-dark);
+  background-color: var(--pre-label-light);
+  border: 1px solid var(--pre-label-light);
+}
+.lable-light-pink {
+  color: var(--pre-label-dark);
+  background-color: var(--pre-label-light-pink);
+  border: 1px solid var(--pre-label-dark);
+}
+.label-dark-pink {
+  color: var(--pre-label-light-pink);
+  background-color: var(--pre-label-dark);
+  border: 1px solid var(--pre-label-light-pink);
+}
+.lable-light-blue {
+  color: var(--pre-label-dark);
+  background-color: var(--pre-label-light-blue);
+  border: 1px solid var(--pre-label-dark);
+}
+.label-dark-blue {
+  color: var(--pre-label-light-blue);
+  background-color: var(--pre-label-dark);
+  border: 1px solid var(--pre-label-light-blue);
+}
+.lable-light-purple {
+  color: var(--pre-label-dark);
+  background-color: var(--pre-label-light-purple);
+  border: 1px solid var(--pre-label-dark);
+}
+.label-dark-purple {
+  color: var(--pre-label-light-purple);
+  background-color: var(--pre-label-dark);
+  border: 1px solid var(--pre-label-light-purple);
+}
+/* Extension-specific code blocks styling (Left border highlight) */
+/* pre code.language-javascript,
+pre code.language-js,
+pre code.language-ts {
+  border-left: 3px solid var(--pre-text-color);
+  padding-left: 10px;
+}
+pre code.language-python,
+pre code.language-py {
+  border-left: 3px solid var(--pre-text-color);
+  padding-left: 10px;
+}
+pre code.language-html,
+pre code.language-css {
+  border-left: 3px solid var(--pre-text-color);
+  padding-left: 10px;
+}
+pre code.language-json {
+  border-left: 3px solid var(--pre-text-color);
+  padding-left: 10px;
+}
+pre code.language-bash,
+pre code.language-sh {
+  border-left: 3px solid var(--pre-text-color);
+  padding-left: 10px;
+} */
+
+/* pre:has(code.language-javascript)::before,
+pre:has(code.language-js)::before {
+  content: "JS";
+  right: 102px;
+
+  color: var(--pre-label-dark);
+  background-color: var(--pre-label-light-blue);
+  border: 1px solid var(--pre-label-dark);
+}
+
+pre:has(code.language-javascript)::after,
+pre:has(code.language-js)::after {
+  content: "JavaScript";
+
+  color: var(--pre-label-light-blue);
+  background-color: var(--pre-label-dark);
+  border: 1px solid var(--pre-label-light-blue);
+}
+
+pre:has(code.language-typescript)::before,
+pre:has(code.language-ts)::before {
+  content: "TS";
+  right: 102px;
+
+  color: var(--pre-label-dark);
+  background-color: var(--pre-label-light-purple);
+  border: 1px solid var(--pre-label-dark);
+}
+
+pre:has(code.language-typescript)::after,
+pre:has(code.language-ts)::after {
+  content: "TypeScript";
+
+  color: var(--pre-label-light-purple);
+  background-color: var(--pre-label-dark);
+  border: 1px solid var(--pre-label-light-purple);
+}
+
+pre:has(code.language-python)::before,
+pre:has(code.language-py)::before {
+  content: "Python";
+}
+
+
+pre:has(code.language-html)::before {
+  content: "HTML";
+}
+
+pre:has(code.language-css)::before {
+  content: "CSS";
+}
+
+pre:has(code.language-json)::before {
+  content: "JSON";
+}
+
+pre:has(code.language-bash)::before,
+pre:has(code.language-sh)::before {
+  content: "bash";
+}
+
+pre:has(code.language-markdown)::before,
+pre:has(code.language-md)::before {
+  content: "Markdown";
+}
+
+pre:has(code.language-txt)::before {
+  content: "Text";
+}
+
+pre:has(code.language-swift)::before {
+  content: "Swift";
+}
+
+pre:has(code.language-mysql)::before {
+  content: "MYSQL";
+} */
+
+pre code .token.function {
+  /* color:  */
+}
+
+/* 🟨 1. JavaScript (Web + JavaScript) */
+pre:has(code.language-javascript)::before,
+pre:has(code.language-js)::before {
+  content: "Web";
+  right: 103px;
+  color: var(--pre-label-dark);
+  background-color: var(--pre-label-light-blue);
+  border: 1px solid var(--pre-label-light-blue);
+}
+pre:has(code.language-javascript)::after,
+pre:has(code.language-js)::after {
+  content: "JavaScript";
+  color: var(--pre-label-light-blue);
+  background-color: var(--pre-label-dark);
+  border: 1px solid var(--pre-label-light-blue);
+}
+
+/* 🟦 2. TypeScript (Web + TypeScript) */
+pre:has(code.language-typescript)::before,
+pre:has(code.language-ts)::before {
+  content: "Web";
+  right: 103px;
+  color: var(--pre-label-dark);
+  background-color: var(--pre-label-light-blue);
+  border: 1px solid var(--pre-label-light-blue);
+}
+pre:has(code.language-typescript)::after,
+pre:has(code.language-ts)::after {
+  content: "TypeScript";
+  color: var(--pre-label-light-blue);
+  background-color: var(--pre-label-dark-blue);
+  border: 1px solid var(--pre-label-light-blue);
+}
+
+/* 🟪 3. Python (Backend + Python) */
+pre:has(code.language-python)::before,
+pre:has(code.language-py)::before {
+  content: "Backend";
+  right: 74px;
+  color: var(--pre-label-light-blue);
+  background-color: var(--pre-label-dark);
+  border: 1px solid var(--pre-label-light-blue);
+}
+pre:has(code.language-python)::after,
+pre:has(code.language-py)::after {
+  content: "Python";
+  color: var(--pre-label-dark);
+  background-color: var(--pre-label-light-blue);
+  border: 1px solid var(--pre-label-light-blue);
+}
+
+/* 🩷 4. Swift (iOS + Swift) */
+pre:has(code.language-swift)::before {
+  content: "iOS";
+  right: 67px;
+  color: var(--pre-label-light-pink);
+  background-color: var(--pre-label-dark);
+  border: 1px solid var(--pre-label-light-pink);
+}
+pre:has(code.language-swift)::after {
+  content: "Swift";
+  color: var(--pre-label-dark);
+  background-color: var(--pre-label-light-pink);
+  border: 1px solid var(--pre-label-light-pink);
+}
+
+/* 💎 5. MySQL (Database + MySQL) */
+pre:has(code.language-mysql)::before,
+pre:has(code.language-sql)::before {
+  content: "Database";
+  right: 67px;
+  color: var(--pre-label-dark);
+  background-color: var(--pre-label-light-purple);
+  border: 1px solid var(--pre-label-light-purple);
+}
+pre:has(code.language-mysql)::after,
+pre:has(code.language-sql)::after {
+  content: "MySQL";
+  color: var(--pre-label-light-purple);
+  background-color: var(--pre-label-dark);
+  border: 1px solid var(--pre-label-light-purple);
+}
+
+/* 🟢 6. JSON (Data + JSON) */
+pre:has(code.language-json)::before {
+  content: "Data";
+  right: 60px;
+  color: var(--pre-label-dark);
+  background-color: var(--pre-label-light-purple);
+  border: 1px solid var(--pre-label-light-purple);
+}
+pre:has(code.language-json)::after {
+  content: "JSON";
+  color: var(--pre-label-light-purple);
+  background-color: var(--pre-label-dark);
+  border: 1px solid var(--pre-label-light-purple);
+}
+
+/* 📜 7. Markdown (Doc + Markdown) */
+pre:has(code.language-markdown)::before,
+pre:has(code.language-md)::before {
+  content: "Doc";
+  right: 89px;
+  color: var(--pre-label-dark);
+  background-color: var(--pre-label-light);
+  border: 1px solid var(--pre-label-light);
+}
+pre:has(code.language-markdown)::after,
+pre:has(code.language-md)::after {
+  content: "Markdown";
+  color: var(--pre-label-light);
+  background-color: var(--pre-label-dark);
+  border: 1px solid var(--pre-label-light);
+}
+
+/* ⚪ 8. TXT / Plaintext (Text + Plaintext) */
+pre:has(code.language-plaintext)::before,
+pre:has(code.language-txt)::before {
+  content: "Text";
+  right: 52px;
+  color: var(--pre-label-light);
+  background-color: var(--pre-label-dark);
+  border: 1px solid var(--pre-label-light);
+}
+pre:has(code.language-plaintext)::after,
+pre:has(code.language-txt)::after {
+  content: "TXT";
+  color: var(--pre-label-dark);
+  background-color: var(--pre-label-light);
+  border: 1px solid var(--pre-label-light);
+}
+
+/* 🟧 9. HTML (Markup + HTML) */
+pre:has(code.language-html)::before {
+  content: "Markup";
+  right: 60px;
+
+  color: var(--pre-label-dark);
+  background-color: var(--pre-label-light-pink);
+  border: 1px solid var(--pre-label-light-pink);
+
+  /* color: var(--pre-label-light-pink);
+  background-color: var(--pre-label-dark);
+  border: 1px solid var(--pre-label-light-pink); */
+}
+pre:has(code.language-html)::after {
+  content: "HTML";
+
+  /* color: var(--pre-label-dark);
+  background-color: var(--pre-label-light-pink);
+  border: 1px solid var(--pre-label-light-pink); */
+
+  color: var(--pre-label-light-pink);
+  background-color: var(--pre-label-dark);
+  border: 1px solid var(--pre-label-light-pink);
+}
+
+/* 🎨 10. CSS (Style + CSS) */
+pre:has(code.language-css)::before {
+  content: "Style";
+  right: 52px;
+  color: var(--pre-label-light-purple);
+  background-color: var(--pre-label-dark);
+  border: 1px solid var(--pre-label-light-purple);
+}
+pre:has(code.language-css)::after {
+  content: "CSS";
+  color: var(--pre-label-dark);
+  background-color: var(--pre-label-light-purple);
+  border: 1px solid var(--pre-label-light-purple);
+}
+
+/* 💻 11. Bash / Shell (CLI + Bash) */
+pre:has(code.language-bash)::before,
+pre:has(code.language-sh)::before {
+  /* content: "CLI"; */
+  content: "Terminal";
+  right: 60px;
+  /* color: var(--pre-label-light);
+  background-color: var(--pre-label-dark);
+  border: 1px solid var(--pre-label-light); */
+  color: var(--pre-label-dark);
+  background-color: var(--pre-label-light);
+  border: 1px solid var(--pre-label-light);
+}
+pre:has(code.language-bash)::after,
+pre:has(code.language-sh)::after {
+  content: "Bash";
+  /* color: var(--pre-label-dark);
+  background-color: var(--pre-label-light);
+  border: 1px solid var(--pre-label-light); */
+  color: var(--pre-label-light);
+  background-color: var(--pre-label-dark);
+  border: 1px solid var(--pre-label-light);
+}
+
+/* ⚙️ 12. C (System + C) */
+pre:has(code.language-c)::before {
+  content: "System";
+  right: 38px; /* 'C' 라는 한 글자 길이에 딱 맞게 조절된 여백 */
+
+  color: var(--pre-label-light-pink);
+  background-color: var(--pre-label-dark);
+  border: 1px solid var(--pre-label-light-pink);
+}
+
+pre:has(code.language-c)::after {
+  content: "C";
+
+  color: var(--pre-label-dark);
+  background-color: var(--pre-label-light-pink);
+  border: 1px solid var(--pre-label-light-pink);
+}
+
+/* 
+ * ==========================================
+ * 5. Blockquotes
+ * ==========================================
+ */
+blockquote {
+  margin: 1.5em 0;
+  padding: 0.8em 1.2em;
+  border-radius: 0 10px 10px 0;
+  font-style: italic;
+  /* opacity: 0.9; */
+  /* border: 1px solid #787c49; */
+  background-color: var(--blockquote-bg);
+  color: var(--blockquote-text-color);
+  border: 1px solid var(--blockquote-border-color);
+  border-left: 5px solid var(--blockquote-border-left);
+  font-weight: 900;
+  /* font-size: 18px; */
+  /* font-family: 나눔손글씨 바른히피; */
+  /* font-family: 리디바탕; */
+  /* font-family: gasoek one; */
+  font-family: var(--font-blockquote);
+}
+blockquote p {
+  --post-text-color: var(--blockquote-text-color);
+  --post-bg: var(--blockquote-bg);
+  background-color: var(--blockquote-bg);
+  color: var(--blockquote-text-color);
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+blockquote :is(h1, h2, h3, h1 strong, h2 strong, h3 strong, h2 em, h3 em) {
+  font-family: var(--font-h1);
+  text-shadow:
+    2.5px 2.5px 0px var(--h-blockquote-text-shadow-secode),
+    5px 5px 0px var(--h-blockquote-text-shadow-third);
+  -webkit-text-stroke: 0.6px var(--code-bg);
+  /* paint-order: stroke fill; */
+}
+
+blockquote
+  :is(h4, h5, h6, h4 strong, h5 strong, h6 strong, h4 em, h5 em, h6 em) {
+  font-family: var(--font-h1);
+  text-shadow:
+    2px 2px 0px var(--h-blockquote-text-shadow-secode),
+    4.5px 4.5px 0px var(--h-blockquote-text-shadow-third);
+  -webkit-text-stroke: 0.4px var(--code-bg);
+  /* paint-order: stroke fill; */
+}
+
+blockquote ol p {
+  color: var(--li-blockquote-text-color);
+  --post-text-color: var(--li-blockquote-text-color);
+  --post-bg: var(--blockquote-bg);
+}
+
+blockquote ul,
+blockquote ol {
+  --li-blockquote-text-color: var(--li1-blockquote-text-color);
+  color: var(--li-blockquote-text-color);
+
+  --post-text-color: var(--li-blockquote-text-color);
+  --post-bg: var(--blockquote-bg);
+}
+blockquote ul ul,
+blockquote ol ol {
+  --li-blockquote-text-color: var(--li2-blockquote-text-color);
+}
+blockquote ul ul ul,
+blockquote ol ol ol {
+  --li-blockquote-text-color: var(--li3-blockquote-text-color);
+}
+blockquote ul ul ul ul,
+blockquote ol ol ol ol {
+  --li-blockquote-text-color: var(--li4-blockquote-text-color);
+}
+/* 
+ * ==========================================
+ * 6. Lists & Checkboxes
+ * ==========================================
+ */
+
+ul,
+ol {
+  padding-left: 2em;
+  margin-bottom: 1.2em;
+  color: var(--li-text-color);
+  --post-text-color: var(--li-text-color);
+  --post-bg: var(--bg-color);
+  z-index: 1;
+  position: relative;
+  font-weight: bold;
+  font-family: var(--font-li);
+}
+
+ol p {
+  color: var(--li-text-color);
+  --post-text-color: var(--li-text-color);
+  --post-bg: var(--bg-color);
+}
+
+ul {
+  /* list-style-type: "♠︎ "; */
+  list-style: none;
+  padding-left: 20px;
+  --li-text-color: var(--li1-text-color);
+
+  /* list-style-type: "♠︎♣︎♥︎♦︎ "; */
+  /* list-style-type: "❖ "; */
+  /* list-style-type: "♢ "; */
+}
+ul ul {
+  /* list-style-type: "♢ "; */
+  list-style: none;
+  padding-left: 20px;
+  --li-text-color: var(--li2-text-color);
+
+  /* list-style-type: "✦ "; */
+  /* list-style-type: "♤♧♡♢ "; */
+  /* list-style-type: "★ "; */
+  /* list-style-type: "↳ "; */
+  /* list-style-type: "☆ "; */
+}
+ul ul ul {
+  /* list-style-type: "♣︎ "; */
+  list-style: none;
+  padding-left: 20px;
+  --li-text-color: var(--li3-text-color);
+
+  /* list-style-type: "↪︎ "; */
+  /* list-style-type: "✦ "; */
+  /* list-style-type: "◆♦︎♤ "; */
+  /* list-style-type: "☻☺︎ "; */
+  /* color: #c6c6e5; */
+}
+ul ul ul ul {
+  /* list-style-type: "♡ "; */
+  list-style: none;
+  padding-left: 20px;
+  --li-text-color: var(--li4-text-color);
+
+  /* -webkit-text-stroke: 0.2px #a8b6da;  */
+
+  /* list-style-type: "✦ "; */
+  /* list-style-type: "✲ "; */
+
+  /* background-color: #e0dbce;
+  width: 90%;
+  height: 30%;
+  border-radius: 3px;
+  padding: 1px;
+  margin: 1px; */
+}
+ul,
+ol li {
+  position: relative;
+}
+
+ul > li::before {
+  content: "♠︎";
+  /* font-weight: bold; */
+
+  position: absolute;
+  left: -20px; /* 글자 왼쪽으로 기호 이동 */
+
+  /* ♠︎ 안쪽 채우기 색상 (예: 흰색) */
+  /* color: var(--ul-content-color); */
+
+  -webkit-text-stroke: 1px var(--ul-content-border-color-);
+}
+
+ul ul > li::before {
+  /* content: "♢";
+  font-weight: 900; */
+
+  content: "♦︎";
+  /* font-weight: bold; */
+}
+ul ul ul > li::before {
+  content: "♣︎";
+  /* font-weight: bold; */
+}
+ul ul ul ul > li::before {
+  /* content: "♡";
+  font-weight: 900; */
+
+  content: "♥︎";
+  /* font-weight: bold; */
+}
+
+ol {
+  --li-text-color: var(--li1-text-color);
+
+  list-style-type: decimal-leading-zero;
+}
+ol ol {
+  --li-text-color: var(--li2-text-color);
+
+  list-style-type: lower-latin;
+}
+ol ol ol {
+  --li-text-color: var(--li3-text-color);
+
+  list-style-type: lower-roman;
+}
+
+li {
+  margin-bottom: 0.4em;
+  position: relative;
+  z-index: 2;
+}
+
+li::marker {
+  font-weight: bold;
+}
+
+/* ol li::before {
+  content: ".";
+  color: var(--bg-color);
+  display: flex;
+  width: 100%;
+  height: auto;
+  background-color: var(--code-text-color);
+  border-radius: 7px;
+  margin: 5px;
+  z-index: 0;
+  position: absolute;
+  right: 0;
+} */
+
+/* Task lists (Checkboxes) */
+input[type="checkbox"] {
+  accent-color: var(--checkbox-accent-color);
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: 0.5em;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+/* 
+ * ==========================================
+ * 7. Tables
+ * ==========================================
+ */
+table {
+  /* border-collapse: collapse; */
+  /* border: 1px soild #5e5f8b; */
+  width: 100%;
+  margin: 2em 0;
+  font-size: 0.95em;
+  font-weight: 600;
+  border-radius: 10px;
+  overflow: hidden;
+  /* border: 0; */
+  /* box-shadow: 0 0 0 1px var(--border-color); */
+}
+
+/* tr {
+  border-radius: 10px;
+  border: 1px soild #5e5f8b;
+} */
+thead {
+  --t-bg: var(--t-head-bg);
+  --t-text-color: var(--t-head-text-color);
+}
+
+th,
+td {
+  /* border: 1px solid var(--border-color); */
+  /* border-radius: 10px; */
+  padding: 0.8em 1em;
+  text-align: left;
+  background-color: var(--t-bg);
+  color: var(--t-text-color);
+  --post-text-color: var(--t-text-color);
+  --post-bg: var(--t-bg);
+  /* font-weight: bold;
+  font-family: gugi; */
+}
+
+th {
+  font-weight: 700;
+  /* color: var(--accent-1); */
+  text-transform: uppercase;
+  font-size: 0.9em;
+  letter-spacing: 0.5px;
+}
+
+tbody tr:nth-child(even) {
+  --t-bg: var(--t-even-bg);
+  /* opacity: 0.6; */
+  /* color: #42401d; */
+}
+tbody tr:nth-child(odd) {
+  --t-bg: var(--t-odd-bg);
+  /* opacity: 0.6; */
+  /* color: #42401d; */
+}
+
+tbody tr:hover {
+  --t-bg: var(--t-hover-bg);
+  --t-text-color: var(--t-hover-text-color);
+  transition: background-color 0.2s;
+  --post-text-color: var(--t-text-color);
+  --post-bg: var(--t-bg);
+}
+
+/* 
+ * ==========================================
+ * 8. Media & Misc
+ * ==========================================
+ */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  margin: 1em 0;
+}
+
+hr {
+  background-color: var(--hr);
+  border: none;
+  /* border-top: 2px dashed var(--hr); */
+  margin: 2.5em 0;
+  opacity: 0.7;
+}
+
+kbd {
+  background-color: var(--code-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  box-shadow: 0 2px 0 var(--border-color);
+  color: var(--main-text-color);
+  font-family: inherit;
+  font-size: 0.85em;
+  padding: 0.2em 0.5em;
+}
+
+/* 
+ * ==========================================
+ * 9. Scrollbar Customization
+ * ==========================================
+ */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  /* background: var(--bg-color); */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+  /* border: 2px solid var(--bg-color); */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--selection-bg);
+}

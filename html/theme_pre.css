@@ -1,0 +1,462 @@
+:root {
+  --1-1: #0e1836;
+  --1-2: #4c4173;
+  --1-3: #435f9a;
+  --1-4: #8ea4da;
+  --1-5: #ccdbf3;
+
+  --2-1: #384776;
+  --2-2: #606da2;
+  --2-3: #9896b8;
+  --2-4: #c6c6e5;
+  --2-5: #f5e6eb;
+
+  --3-1: #5d5a53;
+  --3-2: #959595;
+  --3-3: #95c8cc;
+  --3-4: #b9cece;
+  --3-5: #e5e3de;
+
+  --4-1: #0096a5;
+  --4-2: #4cbad5;
+  --4-3: #a4c5bf;
+  --4-4: #bddae3;
+  --4-5: #e4ded7;
+
+  --5-1: #0097d0;
+  --5-2: #5ebfe0;
+  --5-3: #a8b6da;
+  --5-4: #acccd0;
+  --5-5: #cfdae1;
+
+  --6-1: #42574b;
+  --6-2: #5b786d;
+  --6-3: #879a87;
+  --6-4: #c1c0ab;
+  --6-5: #efeadb;
+
+  --7-1: #1c4763;
+  --7-2: #3d6075;
+  --7-3: #616775;
+  --7-4: #8b8981;
+  --7-5: #cfc0ac;
+
+  --8-1: #5c5c5e;
+  --8-2: #6e7c7b;
+  --8-3: #909f97;
+  --8-4: #bdb19e;
+  --8-5: #d0cfcb;
+
+  --9-1: #a99d90;
+  --9-2: #898ea2;
+  --9-3: #d0c29b;
+  --9-4: #c0cfd3;
+  --9-5: #e0decf;
+
+  --10-1: #abc0f6;
+  --10-2: #c7d6f7;
+  --10-3: #d5d9f2;
+  --10-4: #e4e2f8;
+  --10-5: #e1edf6;
+
+  --11-1: #849ac0;
+  --11-2: #b6b1d2;
+  --11-3: #efd0e7;
+  --11-4: #e0eaf9;
+  --11-5: #eeecfa;
+
+  --12-1: #282e49;
+  --12-2: #485386;
+  --12-3: #6c4b70;
+  --12-4: #ae9ad6;
+  --12-5: #e4ccd3;
+
+  --13-1: #796380;
+  --13-2: #677caa;
+  --13-3: #f38c78;
+  --13-4: #df9ba8;
+  --13-5: #e9a9a8;
+
+  --14-1: #3c4f6a;
+  --14-2: #998ca4;
+  --14-3: #d3889c;
+  --14-4: #f69d92;
+  --14-5: #e5c0b9;
+
+  --15-1: #393f44;
+  --15-2: #60696c;
+  --15-3: #a3b1c6;
+  --15-4: #c1c3c2;
+  --15-5: #e5e8eb;
+
+  --16-1: #2c313c;
+  --16-2: #525f7a;
+  --16-3: #a8b1c2;
+  --16-4: #bcbcbe;
+  --16-5: #dfdfdf;
+
+  --17-1: #5a5843;
+  --17-2: #888a80;
+  --17-3: #b8b6a8;
+  --17-4: #c5caca;
+  --17-5: #e2e2e2;
+
+  --18-1: #30251c;
+  --18-2: #57452a;
+  --18-3: #9d885d;
+  --18-4: #a79a84;
+  --18-5: #d7cbb4;
+
+  --19-1: #42401d;
+  --19-2: #787c49;
+  --19-3: #8b7534;
+  --19-4: #abc1c5;
+  --19-5: #e0dbce;
+
+  --20-1: #3e4066;
+  --20-2: #5e5f8b;
+  --20-3: #141635;
+  --20-4: #202449;
+  --20-5: #101126;
+
+  --21-1: #2e3840;
+  --21-2: #75726f;
+  --21-3: #9daab2;
+  --21-4: #e1d5c8;
+  --21-5: #e8e6e1;
+}
+#_1_1_0E1836 {
+  background-color: var(--1-1);
+}
+#_1_2_4C4173 {
+  background-color: var(--1-2);
+}
+#_1_3_435F9A {
+  background-color: var(--1-3);
+}
+#_1_4_8EA4DA {
+  background-color: var(--1-4);
+}
+#_1_5_CCDBF3 {
+  background-color: var(--1-5);
+}
+
+#_2_1_384776 {
+  background-color: var(--2-1);
+}
+#_2_2_606DA2 {
+  background-color: var(--2-2);
+}
+#_2_3_9896B8 {
+  background-color: var(--2-3);
+}
+#_2_4_C6C6E5 {
+  background-color: var(--2-4);
+}
+#_2_5_F5E6EB {
+  background-color: var(--2-5);
+}
+
+#_3_1_5d5a53 {
+  background-color: var(--3-1);
+}
+#_3_2_959595 {
+  background-color: var(--3-2);
+}
+#_3_3_95c8cc {
+  background-color: var(--3-3);
+}
+#_3_4_b9cece {
+  background-color: var(--3-4);
+}
+#_3_5_e5e3de {
+  background-color: var(--3-5);
+}
+
+#_4_1_0096a5 {
+  background-color: var(--4-1);
+}
+#_4_2_4cbad5 {
+  background-color: var(--4-2);
+}
+#_4_3_A4C5BF {
+  background-color: var(--4-3);
+}
+#_4_4_BDDAE3 {
+  background-color: var(--4-4);
+}
+#_4_5_E4DED7 {
+  background-color: var(--4-5);
+}
+
+#_5_1_0097d0 {
+  background-color: var(--5-1);
+}
+#_5_2_5ebfe0 {
+  background-color: var(--5-2);
+}
+#_5_3_A8B6DA {
+  background-color: var(--5-3);
+}
+#_5_4_ACCCD0 {
+  background-color: var(--5-4);
+}
+#_5_5_CFDAE1 {
+  background-color: var(--5-5);
+}
+
+#_6_1_42574B {
+  background-color: var(--6-1);
+}
+#_6_2_5B786D {
+  background-color: var(--6-2);
+}
+#_6_3_879A87 {
+  background-color: var(--6-3);
+}
+#_6_4_C1C0AB {
+  background-color: var(--6-4);
+}
+#_6_5_EFEADB {
+  background-color: var(--6-5);
+}
+
+#_7_1_1C4763 {
+  background-color: var(--7-1);
+}
+#_7_2_3D6075 {
+  background-color: var(--7-2);
+}
+#_7_3_616775 {
+  background-color: var(--7-3);
+}
+#_7_4_8B8981 {
+  background-color: var(--7-4);
+}
+#_7_5_CFC0AC {
+  background-color: var(--7-5);
+}
+
+#_8_1_5C5C5E {
+  background-color: var(--8-1);
+}
+#_8_2_6E7C7B {
+  background-color: var(--8-2);
+}
+#_8_3_909F97 {
+  background-color: var(--8-3);
+}
+#_8_4_BDB19E {
+  background-color: var(--8-4);
+}
+#_8_5_D0CFCB {
+  background-color: var(--8-5);
+}
+
+#_9_1_A99D90 {
+  background-color: var(--9-1);
+}
+#_9_2_898EA2 {
+  background-color: var(--9-2);
+}
+#_9_3_D0C29B {
+  background-color: var(--9-3);
+}
+#_9_4_C0CFD3 {
+  background-color: var(--9-4);
+}
+#_9_5_E0DECF {
+  background-color: var(--9-5);
+}
+
+#_10_1_ABC0F6 {
+  background-color: var(--10-1);
+}
+#_10_2_C7D6F7 {
+  background-color: var(--10-2);
+}
+#_10_3_D5D9F2 {
+  background-color: var(--10-3);
+}
+#_10_4_E4E2F8 {
+  background-color: var(--10-4);
+}
+#_10_5_E1EDF6 {
+  background-color: var(--10-5);
+}
+
+#_11_1_849AC0 {
+  background-color: var(--11-1);
+}
+#_11_2_B6B1D2 {
+  background-color: var(--11-2);
+}
+#_11_3_EFD0E7 {
+  background-color: var(--11-3);
+}
+#_11_4_E0EAF9 {
+  background-color: var(--11-4);
+}
+#_11_5_EEECFA {
+  background-color: var(--11-5);
+}
+
+#_12_1_282E49 {
+  background-color: var(--12-1);
+}
+#_12_2_485386 {
+  background-color: var(--12-2);
+}
+#_12_3_6C4B70 {
+  background-color: var(--12-3);
+}
+#_12_4_AE9AD6 {
+  background-color: var(--12-4);
+}
+#_12_5_E4CCD3 {
+  background-color: var(--12-5);
+}
+
+#_13_1_796380 {
+  background-color: var(--13-1);
+}
+#_13_2_677caa {
+  background-color: var(--13-2);
+}
+#_13_3_f38c78 {
+  background-color: var(--13-3);
+}
+#_13_4_df9ba8 {
+  background-color: var(--13-4);
+}
+#_13_5_e9a9a8 {
+  background-color: var(--13-5);
+}
+
+#_14_1_3C4F6A {
+  background-color: var(--14-1);
+}
+#_14_2_998CA4 {
+  background-color: var(--14-2);
+}
+#_14_3_d3889c {
+  background-color: var(--14-3);
+}
+#_14_4_f69d92 {
+  background-color: var(--14-4);
+}
+#_14_5_e5c0b9 {
+  background-color: var(--14-5);
+}
+
+#_15_1_393F44 {
+  background-color: var(--15-1);
+}
+#_15_2_60696C {
+  background-color: var(--15-2);
+}
+#_15_3_A3B1C6 {
+  background-color: var(--15-3);
+}
+#_15_4_C1C3C2 {
+  background-color: var(--15-4);
+}
+#_15_5_E5E8EB {
+  background-color: var(--15-5);
+}
+
+#_16_1_2C313C {
+  background-color: var(--16-1);
+}
+#_16_2_525F7A {
+  background-color: var(--16-2);
+}
+#_16_3_A8B1C2 {
+  background-color: var(--16-3);
+}
+#_16_4_BCBCBE {
+  background-color: var(--16-4);
+}
+#_16_5_DFDFDF {
+  background-color: var(--16-5);
+}
+
+#_17_1_5A5843 {
+  background-color: var(--17-1);
+}
+#_17_2_888A80 {
+  background-color: var(--17-2);
+}
+#_17_3_B8B6A8 {
+  background-color: var(--17-3);
+}
+#_17_4_C5CACA {
+  background-color: var(--17-4);
+}
+#_17_5_E2E2E2 {
+  background-color: var(--17-5);
+}
+
+#_18_1_30251C {
+  background-color: var(--18-1);
+}
+#_18_2_57452A {
+  background-color: var(--18-2);
+}
+#_18_3_9D885D {
+  background-color: var(--18-3);
+}
+#_18_4_A79A84 {
+  background-color: var(--18-4);
+}
+#_18_5_D7CBB4 {
+  background-color: var(--18-5);
+}
+
+#_19_1_42401D {
+  background-color: var(--19-1);
+}
+#_19_2_787C49 {
+  background-color: var(--19-2);
+}
+#_19_3_8B7534 {
+  background-color: var(--19-3);
+}
+#_19_4_ABC1C5 {
+  background-color: var(--19-4);
+}
+#_19_5_E0DBCE {
+  background-color: var(--19-5);
+}
+
+#_20_1_3E4066 {
+  background-color: var(--20-1);
+}
+#_20_2_5E5F8B {
+  background-color: var(--20-2);
+}
+#_20_3_141635 {
+  background-color: var(--20-3);
+}
+#_20_4_202449 {
+  background-color: var(--20-4);
+}
+#_20_5_101126 {
+  background-color: var(--20-5);
+}
+
+#_21_1_2E3840 {
+  background-color: var(--21-1);
+}
+#_21_2_75726F {
+  background-color: var(--21-2);
+}
+#_21_3_9DAAB2 {
+  background-color: var(--21-3);
+}
+#_21_4_E1D5C8 {
+  background-color: var(--21-4);
+}
+#_21_5_E8E6E1 {
+  background-color: var(--21-5);
+}

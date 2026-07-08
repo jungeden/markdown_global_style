@@ -1,0 +1,15 @@
+/* Theme 18 (Dark) */
+/* :root {
+  --bg-color: #30251C;
+  --code-bg: #57452A;
+  --border-color: #9D885D;
+  --accent-1: #A79A84;
+  --text-color: #D7CBB4;
+} */
+:root {
+  --bg-color: #d7cbb4;
+  --code-bg: #a79a84;
+  --border-color: #9d885d;
+  --accent-1: #57452a;
+  --text-color: #30251c;
+}

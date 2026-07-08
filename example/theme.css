@@ -1,0 +1,327 @@
+/* ==========================================================================
+   테마 변수 데이터베이스 (themes.css)
+   ========================================================================== */
+
+/* 1 테마 */
+:root[data-theme="theme-1-1"],
+:root {
+  /* 기본값 */
+  --color-1: #0b1838;
+  --color-2: #4d4177;
+  --color-3: #3a60a0;
+  --color-4: #88a5c0;
+  --color-5: #c8ddf5;
+}
+:root[data-theme="theme-1-2"] {
+  --color-1: #0e1836;
+  --color-2: #4c4173;
+  --color-3: #435f9a;
+  --color-4: #8ea4da;
+  --color-5: #ccdbf3;
+}
+
+/* 2 테마 */
+:root[data-theme="theme-2-1"] {
+  --color-1: #344979;
+  --color-2: #5d6da5;
+  --color-3: #9896bb;
+  --color-4: #c6c6e8;
+  --color-5: #f7e5eb;
+}
+:root[data-theme="theme-2-2"] {
+  --color-1: #384776;
+  --color-2: #606da2;
+  --color-3: #9896b8;
+  --color-4: #c6c6e5;
+  --color-5: #f5e6eb;
+}
+
+/* 3 테마 */
+:root[data-theme="theme-3-1"] {
+  --color-1: #5d5a53;
+  --color-2: #959595;
+  --color-3: #95c8cc;
+  --color-4: #b9cece;
+  --color-5: #e5e3de;
+}
+:root[data-theme="theme-3-2"] {
+  --color-1: #5c5a54;
+  --color-2: #959595;
+  --color-3: #9fc6cc;
+  --color-4: #bdcdce;
+  --color-5: #e4e3de;
+}
+
+/* 4 테마 */
+:root[data-theme="theme-4-1"] {
+  --color-1: #0096a5;
+  --color-2: #4cbad5;
+  --color-3: #9bc6c0;
+  --color-4: #b6dbe5;
+  --color-5: #d7b4d2;
+}
+:root[data-theme="theme-4-2"] {
+  --color-1: #4294a3;
+  --color-2: #6ebad3;
+  --color-3: #a4c5bf;
+  --color-4: #bddae3;
+  --color-5: #e4ded7;
+}
+
+/* 5 테마 */
+:root[data-theme="theme-5-1"] {
+  --color-1: #0097d0;
+  --color-2: #5ebfe0;
+  --color-3: #a6b7dd;
+  --color-4: #a4cdd1;
+  --color-5: #cbdbe1;
+}
+:root[data-theme="theme-5-2"] {
+  --color-1: #4294cb;
+  --color-2: #78bddd;
+  --color-3: #a8b6da;
+  --color-4: #acccd0;
+  --color-5: #cfdae1;
+}
+
+/* 6 테마 */
+:root[data-theme="theme-6-1"] {
+  --color-1: #36584b;
+  --color-2: #52796c;
+  --color-3: #819685;
+  --color-4: #c3c0aa;
+  --color-5: #efeada;
+}
+:root[data-theme="theme-6-2"] {
+  --color-1: #42574b;
+  --color-2: #5b786d;
+  --color-3: #879a87;
+  --color-4: #c1c0ab;
+  --color-5: #efeadb;
+}
+
+/* 7 테마 */
+:root[data-theme="theme-7-1"] {
+  --color-1: #004865;
+  --color-2: #316177;
+  --color-3: #606776;
+  --color-4: #8c8980;
+  --color-5: #d3c0aa;
+}
+:root[data-theme="theme-7-2"] {
+  --color-1: #1c4763;
+  --color-2: #3d6075;
+  --color-3: #616775;
+  --color-4: #8b8981;
+  --color-5: #cfc0ac;
+}
+
+/* 8 테마 */
+:root[data-theme="theme-8-1"] {
+  --color-1: #5b5c5e;
+  --color-2: #697d7b;
+  --color-3: #8c9f96;
+  --color-4: #bfb09b;
+  --color-5: #d0cfca;
+}
+:root[data-theme="theme-8-2"] {
+  --color-1: #5c5c5e;
+  --color-2: #6e7c7b;
+  --color-3: #909f97;
+  --color-4: #bdb19e;
+  --color-5: #d0cfcb;
+}
+
+/* 9 테마 */
+:root[data-theme="theme-9-1"] {
+  --color-1: #ab9b8e;
+  --color-2: #8690a2;
+  --color-3: #d2c296;
+  --color-4: #bdd1d3;
+  --color-5: #e0decd;
+}
+:root[data-theme="theme-9-2"] {
+  --color-1: #a99d90;
+  --color-2: #898ea2;
+  --color-3: #d0c29b;
+  --color-4: #c0cfd3;
+  --color-5: #e0decf;
+}
+
+/* 10 테마 */
+:root[data-theme="theme-10-1"] {
+  --color-1: #abc0f6;
+  --color-2: #c7d6f7;
+  --color-3: #d5d9f2;
+  --color-4: #e4e2f8;
+  --color-5: #e1edf6;
+}
+:root[data-theme="theme-10-2"] {
+  --color-1: #afbff1;
+  --color-2: #c9d4f1;
+  --color-3: #d5daee;
+  --color-4: #e3e4f6;
+  --color-5: #e5edf3;
+}
+
+/* 11 테마 */
+:root[data-theme="theme-11-1"] {
+  --color-1: #809bc4;
+  --color-2: #b9b0d6;
+  --color-3: #f5cfe9;
+  --color-4: #dceaf9;
+  --color-5: #edebfa;
+}
+:root[data-theme="theme-11-2"] {
+  --color-1: #849ac0;
+  --color-2: #b6b1d2;
+  --color-3: #efd0e7;
+  --color-4: #e0eaf9;
+  --color-5: #eeecfa;
+}
+
+/* 12 테마 */
+:root[data-theme="theme-12-1"] {
+  --color-1: #262e4c;
+  --color-2: #45538a;
+  --color-3: #724972;
+  --color-4: #b199db;
+  --color-5: #e9ccd3;
+}
+:root[data-theme="theme-12-2"] {
+  --color-1: #282e49;
+  --color-2: #485386;
+  --color-3: #6c4b70;
+  --color-4: #ae9ad6;
+  --color-5: #e4ccd3;
+}
+
+/* 13 테마 */
+:root[data-theme="theme-13-1"] {
+  --color-1: #796380;
+  --color-2: #677caa;
+  --color-3: #f38c78;
+  --color-4: #df9ba8;
+  --color-5: #e9a9a8;
+}
+:root[data-theme="theme-13-2"] {
+  --color-1: #76647f;
+  --color-2: #6b7da6;
+  --color-3: #e5927e;
+  --color-4: #d59ea8;
+  --color-5: #dfaca9;
+}
+
+/* 14 테마 */
+:root[data-theme="theme-14-1"] {
+  --color-1: #37516c;
+  --color-2: #9c8ca6;
+  --color-3: #d3889c;
+  --color-4: #f69d92;
+  --color-5: #e5c0b9;
+}
+:root[data-theme="theme-14-2"] {
+  --color-1: #3c4f6a;
+  --color-2: #998ca4;
+  --color-3: #c88b9c;
+  --color-4: #e8a194;
+  --color-5: #dfc1ba;
+}
+
+/* 15 테마 */
+:root[data-theme="theme-15-1"] {
+  --color-1: #394045;
+  --color-2: #5d696d;
+  --color-3: #a0b2c7;
+  --color-4: #c1c2c2;
+  --color-5: #e5e8eb;
+}
+:root[data-theme="theme-15-2"] {
+  --color-1: #393f44;
+  --color-2: #60696c;
+  --color-3: #a3b1c6;
+  --color-4: #c1c3c2;
+  --color-5: #e5e8eb;
+}
+
+/* 16 테마 */
+:root[data-theme="theme-16-1"] {
+  --color-1: #2b313d;
+  --color-2: #4e607c;
+  --color-3: #a5b1c3;
+  --color-4: #bcbcbe;
+  --color-5: #dfdfdf;
+}
+:root[data-theme="theme-16-2"] {
+  --color-1: #2c313c;
+  --color-2: #525f7a;
+  --color-3: #a8b1c2;
+  --color-4: #bcbcbe;
+  --color-5: #dfdfdf;
+}
+
+/* 17 테마 */
+:root[data-theme="theme-17-1"] {
+  --color-1: #5a5840;
+  --color-2: #888a7f;
+  --color-3: #b9b6a7;
+  --color-4: #c4caca;
+  --color-5: #e2e2e2;
+}
+:root[data-theme="theme-17-2"] {
+  --color-1: #5a5843;
+  --color-2: #888a80;
+  --color-3: #b8b6a8;
+  --color-4: #c5caca;
+  --color-5: #e2e2e2;
+}
+
+/* 18 테마 */
+:root[data-theme="theme-18-1"] {
+  --color-1: #31241b;
+  --color-2: #5a4325;
+  --color-3: #a18657;
+  --color-4: #aa9a80;
+  --color-5: #d9cbb0;
+}
+:root[data-theme="theme-18-2"] {
+  --color-1: #30251c;
+  --color-2: #57452a;
+  --color-3: #9d885d;
+  --color-4: #a79a84;
+  --color-5: #d7cbb4;
+}
+
+/* 19 테마 */
+:root[data-theme="theme-19-1"] {
+  --color-1: #434017;
+  --color-2: #777c43;
+  --color-3: #8f7425;
+  --color-4: #a6c2c6;
+  --color-5: #e1dbcd;
+}
+:root[data-theme="theme-19-2"] {
+  --color-1: #42401d;
+  --color-2: #787c49;
+  --color-3: #8b7534;
+  --color-4: #abc1c5;
+  --color-5: #e0dbce;
+}
+
+/* 20 테마 (다크 무드 성향) */
+:root[data-theme="theme-20"] {
+  --color-1: #3e4066;
+  --color-2: #5e5f8b;
+  --color-3: #141635;
+  --color-4: #202449;
+  --color-5: #101126;
+}
+
+/* 21 테마 */
+:root[data-theme="theme-21"] {
+  --color-1: #2e3840;
+  --color-2: #75726f;
+  --color-3: #9daab2;
+  --color-4: #e1d5c8;
+  --color-5: #e8e6e1;
+}

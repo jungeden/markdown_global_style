@@ -1,0 +1,272 @@
+/* themes.css - 21 Color Palette Themes for Markdown Preview */
+
+/* ==========================================
+   THEME 1
+   ========================================== */
+:root {
+  --color-1: #0e1836; /* Primary / Headings (H1, H2) / Strong text */
+  --color-2: #4c4173; /* Secondary Headings (H3, H4) / Blockquote Border */
+  --color-3: #435f9a; /* Accent / Links / Active states / H5 */
+  --color-4: #8ea4da; /* Muted Lines / Borders / Table Header / Scrollbar Thumb */
+  --color-5: #ccdbf3; /* Subtle Fills / Blockquote & Code Backgrounds */
+}
+
+/* ==========================================
+   THEME 2
+   ========================================== */
+/* Modify :root in style.css with this block to apply Theme 2
+:root {
+  --color-1: #384776;
+  --color-2: #606DA2;
+  --color-3: #9896B8;
+  --color-4: #C6C6E5;
+  --color-5: #F5E6EB;
+}
+*/
+
+/* ==========================================
+   THEME 3
+   ========================================== */
+/* Modify :root in style.css with this block to apply Theme 3
+:root {
+  --color-1: #5d5a53;
+  --color-2: #959595;
+  --color-3: #95c8cc;
+  --color-4: #b9cece;
+  --color-5: #e5e3de;
+}
+*/
+
+/* ==========================================
+   THEME 4
+   ========================================== */
+/* Modify :root in style.css with this block to apply Theme 4
+:root {
+  --color-1: #0096a5;
+  --color-2: #4cbad5;
+  --color-3: #A4C5BF;
+  --color-4: #BDDAE3;
+  --color-5: #E4DED7;
+}
+*/
+
+/* ==========================================
+   THEME 5
+   ========================================== */
+/* Modify :root in style.css with this block to apply Theme 5
+:root {
+  --color-1: #0097d0;
+  --color-2: #5ebfe0;
+  --color-3: #A8B6DA;
+  --color-4: #ACCCD0;
+  --color-5: #CFDAE1;
+}
+*/
+
+/* ==========================================
+   THEME 6
+   ========================================== */
+/* Modify :root in style.css with this block to apply Theme 6
+:root {
+  --color-1: #42574B;
+  --color-2: #5B786D;
+  --color-3: #879A87;
+  --color-4: #C1C0AB;
+  --color-5: #EFEADB;
+}
+*/
+
+/* ==========================================
+   THEME 7
+   ========================================== */
+/* Modify :root in style.css with this block to apply Theme 7
+:root {
+  --color-1: #1C4763;
+  --color-2: #3D6075;
+  --color-3: #616775;
+  --color-4: #8B8981;
+  --color-5: #CFC0AC;
+}
+*/
+
+/* ==========================================
+   THEME 8
+   ========================================== */
+/* Modify :root in style.css with this block to apply Theme 8
+:root {
+  --color-1: #5C5C5E;
+  --color-2: #6E7C7B;
+  --color-3: #909F97;
+  --color-4: #BDB19E;
+  --color-5: #D0CFCB;
+}
+*/
+
+/* ==========================================
+   THEME 9
+   ========================================== */
+/* Modify :root in style.css with this block to apply Theme 9
+:root {
+  --color-1: #A99D90;
+  --color-2: #898EA2;
+  --color-3: #D0C29B;
+  --color-4: #C0CFD3;
+  --color-5: #E0DECF;
+}
+*/
+
+/* ==========================================
+   THEME 10
+   ========================================== */
+/* Modify :root in style.css with this block to apply Theme 10
+:root {
+  --color-1: #ABC0F6;
+  --color-2: #C7D6F7;
+  --color-3: #D5D9F2;
+  --color-4: #E4E2F8;
+  --color-5: #E1EDF6;
+}
+*/
+
+/* ==========================================
+   THEME 11
+   ========================================== */
+/* Modify :root in style.css with this block to apply Theme 11
+:root {
+  --color-1: #849AC0;
+  --color-2: #B6B1D2;
+  --color-3: #EFD0E7;
+  --color-4: #E0EAF9;
+  --color-5: #EEECFA;
+}
+*/
+
+/* ==========================================
+   THEME 12
+   ========================================== */
+/* Modify :root in style.css with this block to apply Theme 12
+:root {
+  --color-1: #282E49;
+  --color-2: #485386;
+  --color-3: #6C4B70;
+  --color-4: #AE9AD6;
+  --color-5: #E4CCD3;
+}
+*/
+
+/* ==========================================
+   THEME 13
+   ========================================== */
+/* Modify :root in style.css with this block to apply Theme 13
+:root {
+  --color-1: #796380;
+  --color-2: #677caa;
+  --color-3: #f38c78;
+  --color-4: #df9ba8;
+  --color-5: #e9a9a8;
+}
+*/
+
+/* ==========================================
+   THEME 14
+   ========================================== */
+/* Modify :root in style.css with this block to apply Theme 14
+:root {
+  --color-1: #3C4F6A;
+  --color-2: #998CA4;
+  --color-3: #d3889c;
+  --color-4: #f69d92;
+  --color-5: #e5c0b9;
+}
+*/
+
+/* ==========================================
+   THEME 15
+   ========================================== */
+/* Modify :root in style.css with this block to apply Theme 15
+:root {
+  --color-1: #393F44;
+  --color-2: #60696C;
+  --color-3: #A3B1C6;
+  --color-4: #C1C3C2;
+  --color-5: #E5E8EB;
+}
+*/
+
+/* ==========================================
+   THEME 16
+   ========================================== */
+/* Modify :root in style.css with this block to apply Theme 16
+:root {
+  --color-1: #2C313C;
+  --color-2: #525F7A;
+  --color-3: #A8B1C2;
+  --color-4: #BCBCBE;
+  --color-5: #DFDFDF;
+}
+*/
+
+/* ==========================================
+   THEME 17
+   ========================================== */
+/* Modify :root in style.css with this block to apply Theme 17
+:root {
+  --color-1: #5A5843;
+  --color-2: #888A80;
+  --color-3: #B8B6A8;
+  --color-4: #C5CACA;
+  --color-5: #E2E2E2;
+}
+*/
+
+/* ==========================================
+   THEME 18
+   ========================================== */
+/* Modify :root in style.css with this block to apply Theme 18
+:root {
+  --color-1: #30251C;
+  --color-2: #57452A;
+  --color-3: #9D885D;
+  --color-4: #A79A84;
+  --color-5: #D7CBB4;
+}
+*/
+
+/* ==========================================
+   THEME 19
+   ========================================== */
+/* Modify :root in style.css with this block to apply Theme 19
+:root {
+  --color-1: #42401D;
+  --color-2: #787C49;
+  --color-3: #8B7534;
+  --color-4: #ABC1C5;
+  --color-5: #E0DBCE;
+}
+*/
+
+/* ==========================================
+   THEME 20
+   ========================================== */
+/* Modify :root in style.css with this block to apply Theme 20
+:root {
+  --color-1: #3E4066;
+  --color-2: #5E5F8B;
+  --color-3: #141635;
+  --color-4: #202449;
+  --color-5: #101126;
+}
+*/
+
+/* ==========================================
+   THEME 21
+   ========================================== */
+/* Modify :root in style.css with this block to apply Theme 21
+:root {
+  --color-1: #2E3840;
+  --color-2: #75726F;
+  --color-3: #9DAAB2;
+  --color-4: #E1D5C8;
+  --color-5: #E8E6E1;
+}
+*/

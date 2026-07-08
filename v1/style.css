@@ -1,0 +1,253 @@
+/* style.css - Core Markdown Global Stylesheet Engine */
+
+/* @import url("./themes/theme-01.css"); */
+/* [기본 활성화 테마] Theme 1 설정 - 원하는 테마의 변수값으로 변경 가능 */
+:root {
+  --color-1: #30251c;
+  --color-2: #57452a;
+  --color-3: #9d885d;
+  --color-4: #a79a84;
+  --color-5: #d7cbb4;
+}
+
+/* 본문 기초 레이아웃 */
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+p {
+  line-height: 1.8;
+  font-size: 16px;
+  margin-top: 0;
+  margin-bottom: 20px;
+  opacity: 0.92;
+}
+
+/* 계층형 헤더 디자인 */
+h1 {
+  color: var(--color-1);
+  font-size: 2.2em;
+  font-weight: 800;
+  border-bottom: 2px solid rgba(from var(--color-4) r g b / 0.4);
+  padding-bottom: 8px;
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  color: var(--color-2);
+  font-size: 1.75em;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(from var(--color-5) r g b / 0.5);
+  padding-bottom: 6px;
+  margin-top: 32px;
+  margin-bottom: 16px;
+}
+
+h3 {
+  color: var(--color-2);
+  font-size: 1.4em;
+  font-weight: 600;
+  margin-top: 28px;
+  margin-bottom: 12px;
+}
+
+h4 {
+  color: var(--color-3);
+  font-size: 1.2em;
+  font-weight: 600;
+  margin-top: 24px;
+  margin-bottom: 12px;
+}
+
+h5 {
+  color: var(--color-3);
+  font-size: 1.05em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+h6 {
+  color: var(--color-4);
+  font-size: 0.95em;
+  font-weight: 600;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+/* 인라인 텍스트 강조 */
+strong {
+  color: var(--color-1);
+  font-weight: 700;
+}
+
+em {
+  color: var(--color-2);
+  font-style: italic;
+}
+
+del {
+  color: var(--color-4);
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+/* 하이퍼링크 (부드러운 전환 효과) */
+a {
+  color: var(--color-3);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(from var(--color-3) r g b / 0.6);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+a:hover {
+  color: var(--color-2);
+  border-bottom: 1px solid var(--color-2);
+}
+
+a:visited {
+  color: var(--color-4);
+  border-bottom-color: rgba(from var(--color-4) r g b / 0.4);
+}
+
+/* 인라인 코드 블록 (배경색 최적화) */
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.88em;
+  background-color: rgba(from var(--color-5) r g b / 0.25);
+  color: var(--color-1);
+  padding: 3px 6px;
+  font-weight: 700;
+  border-radius: 4px;
+  border: 1px solid rgba(from var(--color-4) r g b / 0.3);
+}
+
+/* 소스코드 블록 박스 */
+pre {
+  background-color: rgba(from var(--color-5) r g b / 0.15);
+  border: 1px solid rgba(from var(--color-4) r g b / 0.25);
+  border-radius: 6px;
+  padding: 16px;
+  overflow: auto;
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-weight: 400;
+  border-radius: 0;
+  border: none;
+  font-size: 0.92em;
+}
+
+/* 감각적인 블록 인용구 (Blockquote) */
+blockquote {
+  margin: 0 0 24px 0;
+  padding: 12px 20px;
+  background-color: rgba(from var(--color-5) r g b / 0.18);
+  color: var(--color-2);
+  border-left: 4px solid var(--color-2);
+  border-radius: 0 6px 6px 0;
+}
+
+blockquote p {
+  margin-bottom: 0;
+}
+
+/* 리스트 스타일 및 여백 */
+ul,
+ol {
+  margin-top: 0;
+  margin-bottom: 24px;
+  padding-left: 26px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+li > ul,
+li > ol {
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+
+/* 가독성 높은 데이터 테이블 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0;
+  margin-bottom: 24px;
+  font-size: 0.95em;
+}
+
+th,
+td {
+  padding: 10px 14px;
+  border: 1px solid rgba(from var(--color-4) r g b / 0.35);
+  text-align: left;
+}
+
+thead th {
+  background-color: rgba(from var(--color-4) r g b / 0.25);
+  color: var(--color-1);
+  font-weight: 700;
+}
+
+tbody tr:nth-child(even) {
+  background-color: rgba(from var(--color-5) r g b / 0.12);
+}
+
+/* 이미지 및 미디어 컨테이너 */
+img {
+  max-width: 100%;
+  box-sizing: content-box;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+
+/* 미니멀한 구분선 */
+hr {
+  height: 2px;
+  padding: 0;
+  margin: 36px 0;
+  background-color: rgba(from var(--color-4) r g b / 0.3);
+  border: none;
+  border-radius: 2px;
+}
+
+/* 테스크 리스트 체크박스 연동 */
+input[type="checkbox"] {
+  margin: 0 0.2em 0.25em -1.6em;
+  vertical-align: middle;
+  accent-color: var(--color-3);
+}
+
+/* 프리미엄 웹킷 스크롤바 디자인 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(from var(--color-4) r g b / 0.4);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(from var(--color-3) r g b / 0.7);
+}

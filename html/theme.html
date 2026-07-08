@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>마스터 테마 색상 매핑 가이드</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+      }
+
+      body {
+        background-color: #f8f9fa;
+        color: #212529;
+        padding: 40px 20px;
+      }
+
+      header {
+        max-width: 1200px;
+        margin: 0 auto 40px auto;
+        text-align: center;
+      }
+
+      header h1 {
+        font-size: 2.5rem;
+        color: #111;
+        margin-bottom: 10px;
+      }
+
+      header p {
+        color: #666;
+        font-size: 1.1rem;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      /* 테마 카드 공통 */
+      .theme-card {
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease;
+      }
+
+      .theme-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .theme-title {
+        font-size: 1.8rem;
+        margin-bottom: 5px;
+        font-weight: 700;
+      }
+
+      .theme-concept {
+        font-size: 1rem;
+        margin-bottom: 25px;
+        opacity: 0.8;
+        line-height: 1.5;
+      }
+
+      /* 내장 프리뷰 레이아웃 */
+      .preview-box {
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 25px;
+        border: 1px solid transparent;
+      }
+
+      .preview-box h3 {
+        font-size: 1.4rem;
+        margin-bottom: 12px;
+      }
+
+      .preview-box p {
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 15px;
+      }
+
+      .preview-box .sub-text {
+        font-size: 0.85rem;
+        margin-bottom: 15px;
+      }
+
+      .preview-box ul {
+        margin-left: 20px;
+        margin-bottom: 15px;
+      }
+
+      .preview-box li {
+        margin-bottom: 5px;
+      }
+
+      .preview-box blockquote {
+        padding-left: 15px;
+        margin: 15px 0;
+        font-style: italic;
+      }
+
+      /* 버튼 및 칩 */
+      .btn-group {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        border-radius: 8px;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 0.9rem;
+      }
+
+      .tag {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        display: inline-block;
+      }
+
+      /* 색상 칩 그리드 */
+      .palette-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 12px;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+      }
+
+      .color-chip {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+
+        border-radius: 8px;
+        font-size: 0.85rem;
+      }
+
+      .color-swatch {
+        width: 36px;
+        height: 36px;
+        border-radius: 6px;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        flex-shrink: 0;
+      }
+
+      .color-info {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .color-name {
+        font-weight: bold;
+      }
+
+      .color-hex {
+        font-family: monospace;
+        opacity: 0.7;
+      }
+
+      /* --------------------------------------------------
+           THEME 1: 심야의 서재 (Midnight Library) SYSTEM
+        -------------------------------------------------- */
+      .t1-card {
+        background-color: #101126;
+        color: #f5e6eb;
+      }
+      .t1-card .theme-title {
+        color: #ae9ad6;
+      }
+      .t1-box {
+        background-color: #141635;
+        border-color: #282e49;
+        color: #f5e6eb;
+      }
+      .t1-box h3 {
+        color: #ae9ad6;
+      }
+      .t1-box p {
+        color: #f5e6eb;
+      }
+      .t1-box .sub-text {
+        color: #c6c6e5;
+      }
+      .t1-box li::marker {
+        color: #435f9a;
+      }
+      .t1-box blockquote {
+        border-left: 4px solid #6c4b70;
+        color: #c6c6e5;
+      }
+      .t1-btn-primary {
+        background-color: #485386;
+        color: #f5e6eb;
+      }
+      .t1-btn-primary:hover {
+        background-color: #8ea4da;
+      }
+      .t1-tag {
+        background-color: #0e1836;
+        color: #c6c6e5;
+      }
+      ::selection {
+        background: #384776;
+        color: #f5e6eb;
+      }
+
+      /* --------------------------------------------------
+           THEME 2: 이른 아침의 안개 산책 (Misty Dawn) SYSTEM
+        -------------------------------------------------- */
+      .t2-card {
+        background-color: #efeadb;
+        color: #42574b;
+      }
+      .t2-card .theme-title {
+        color: #0096a5;
+      }
+      .t2-box {
+        background-color: #e4ded7;
+        border-color: #c1c0ab;
+        color: #42574b;
+      }
+      .t2-box h3 {
+        color: #0096a5;
+      }
+      .t2-box p {
+        color: #42574b;
+      }
+      .t2-box .sub-text {
+        color: #5b786d;
+      }
+      .t2-box li::marker {
+        color: #5ebfe0;
+      }
+      .t2-box blockquote {
+        border-left: 4px solid #879a87;
+        color: #5b786d;
+      }
+      .t2-btn-primary {
+        background-color: #0097d0;
+        color: #efeadb;
+      }
+      .t2-btn-primary:hover {
+        background-color: #4cbad5;
+      }
+      .t2-tag {
+        background-color: #bddae3;
+        color: #42574b;
+      }
+
+      /* --------------------------------------------------
+           THEME 3: 빈티지 노스탤지어 (Retro Film) SYSTEM
+        -------------------------------------------------- */
+      .t3-card {
+        background-color: #e8e6e1;
+        color: #30251c;
+      }
+      .t3-card .theme-title {
+        color: #1c4763;
+      }
+      .t3-box {
+        background-color: #e2e2e2;
+        border-color: #bcbcbe;
+        color: #30251c;
+      }
+      .t3-box h3 {
+        color: #1c4763;
+      }
+      .t3-box p {
+        color: #30251c;
+      }
+      .t3-box .sub-text {
+        color: #2e3840;
+      }
+      .t3-box li::marker {
+        color: #898ea2;
+      }
+      .t3-box blockquote {
+        border-left: 4px solid #9d885d;
+        color: #5c5c5e;
+      }
+      .t3-btn-primary {
+        background-color: #57452a;
+        color: #d0cfcb;
+      }
+      .t3-btn-primary:hover {
+        background-color: #3d6075;
+      }
+      .t3-tag {
+        background-color: #cfc0ac;
+        color: #30251c;
+      }
+
+      /* --------------------------------------------------
+           THEME 4: 시티 팝 석양 (City Pop Sunset) SYSTEM
+        -------------------------------------------------- */
+      .t4-card {
+        background-color: #2c313c;
+        color: #e1edf6;
+      }
+      .t4-card .theme-title {
+        color: #f38c78;
+      }
+      .t4-box {
+        background-color: #3c4f6a;
+        border-color: #525f7a;
+        color: #e1edf6;
+      }
+      .t4-box h3 {
+        color: #f38c78;
+      }
+      .t4-box p {
+        color: #e1edf6;
+      }
+      .t4-box .sub-text {
+        color: #a8b1c2;
+      }
+      .t4-box li::marker {
+        color: #abc0f6;
+      }
+      .t4-box blockquote {
+        border-left: 4px solid #998ca4;
+        color: #df9ba8;
+      }
+      .t4-btn-primary {
+        background-color: #677caa;
+        color: #e1edf6;
+      }
+      .t4-btn-primary:hover {
+        background-color: #f69d92;
+      }
+      .t4-tag {
+        background-color: #d3889c;
+        color: #2c313c;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>🎨 테마 조합 비주얼 플레이스</h1>
+      <p>
+        요청하신 세부 UI 요소별 색상 매핑을 실제 컴포넌트로 구현한 가이드입니다.
+      </p>
+    </header>
+
+    <div class="container">
+      <!-- THEME 1 -->
+      <div class="theme-card t1-card">
+        <div class="theme-title">1. 심야의 서재 (Midnight Library)</div>
+        <div class="theme-concept">
+          깊고 고요한 밤의 감성을 담은 프리미엄 다크 모드. 장문 독서와 몰입형
+          서비스에 적합합니다.
+        </div>
+
+        <div class="preview-box t1-box">
+          <h3>콘텐츠 타이틀 영역</h3>
+          <div class="sub-text">작성일: 2026.07.06 • 카테고리: 에세이</div>
+          <p>
+            이곳은 메인 본문 텍스트가 표시되는 영역입니다. 눈의 피로를 덜어주는
+            핑키시 화이트 컬러를 사용하여 긴 글도 편안하게 읽을 수 있도록
+            세밀하게 조율되었습니다.
+          </p>
+
+          <ul>
+            <li>첫 번째 리스트 요소 (블릿 포인트 색상 변화 확인)</li>
+            <li>두 번째 리스트 디자인 컴포넌트</li>
+          </ul>
+
+          <blockquote>
+            "독서는 비밀스러운 방에서 나누는 가장 고요한 대화다."
+          </blockquote>
+
+          <div class="btn-group">
+            <button class="btn t1-btn-primary">기본 버튼</button>
+            <span class="tag t1-tag">#다크모드</span>
+            <span class="tag t1-tag">#심야</span>
+          </div>
+        </div>
+
+        <div class="palette-grid">
+          <div class="color-chip">
+            <div class="color-swatch" style="background: #101126"></div>
+            <div class="color-info">
+              <span class="color-name">배경</span
+              ><span class="color-hex">#101126</span>
+            </div>
+          </div>
+          <div class="color-chip">
+            <div class="color-swatch" style="background: #141635"></div>
+            <div class="color-info">
+              <span class="color-name">블록 배경</span
+              ><span class="color-hex">#141635</span>
+            </div>
+          </div>
+          <div class="color-chip">
+            <div class="color-swatch" style="background: #f5e6eb"></div>
+            <div class="color-info">
+              <span class="color-name">본문 텍스트</span
+              ><span class="color-hex">#F5E6EB</span>
+            </div>
+          </div>
+          <div class="color-chip">
+            <div class="color-swatch" style="background: #ae9ad6"></div>
+            <div class="color-info">
+              <span class="color-name">메인 강조</span
+              ><span class="color-hex">#AE9AD6</span>
+            </div>
+          </div>
+          <div class="color-chip">
+            <div class="color-swatch" style="background: #435f9a"></div>
+            <div class="color-info">
+              <span class="color-name">블릿/아이콘</span
+              ><span class="color-hex">#435F9A</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- THEME 2 -->
+      <div class="theme-card t2-card">
+        <div class="theme-title">2. 이른 아침의 안개 산책 (Misty Dawn)</div>
+        <div class="theme-concept">
+          오프화이트와 세이지 그린, 청량한 민트 브리즈가 감도는 자연 친화적 웰빙
+          라이트 테마입니다.
+        </div>
+
+        <div class="preview-box t2-box">
+          <h3>숲과 안개의 기록</h3>
+          <div class="sub-text">조수석에서 바라본 새벽 풍경 • 아침 6시</div>
+          <p>
+            깊은 숲색의 본문 텍스트는 잉크의 묵직함과 자연의 편안함을 동시에
+            전달합니다. 밋밋할 수 있는 오프화이트 배경에 청량한 포인트 컬러들이
+            스며듭니다.
+          </p>
+
+          <ul>
+            <li>싱그러운 아침의 포인트 컬러 아이콘</li>
+            <li>가독성과 심미성을 모두 잡은 레이아웃</li>
+          </ul>
+
+          <blockquote>
+            "새벽의 공기는 마음의 소음을 가장 먼저 잠재운다."
+          </blockquote>
+
+          <div class="btn-group">
+            <button class="btn t2-btn-primary">액션 실행</button>
+            <span class="tag t2-tag">#내추럴</span>
+            <span class="tag t2-tag">#매거진</span>
+          </div>
+        </div>
+
+        <div class="palette-grid">
+          <div class="color-chip">
+            <div class="color-swatch" style="background: #efeadb"></div>
+            <div class="color-info">
+              <span class="color-name">배경</span
+              ><span class="color-hex">#EFEADB</span>
+            </div>
+          </div>
+          <div class="color-chip">
+            <div class="color-swatch" style="background: #e4ded7"></div>
+            <div class="color-info">
+              <span class="color-name">블록 배경</span
+              ><span class="color-hex">#E4DED7</span>
+            </div>
+          </div>
+          <div class="color-chip">
+            <div class="color-swatch" style="background: #42574b"></div>
+            <div class="color-info">
+              <span class="color-name">본문 텍스트</span
+              ><span class="color-hex">#42574B</span>
+            </div>
+          </div>
+          <div class="color-chip">
+            <div class="color-swatch" style="background: #0096a5"></div>
+            <div class="color-info">
+              <span class="color-name">메인 강조</span
+              ><span class="color-hex">#0096a5</span>
+            </div>
+          </div>
+          <div class="color-chip">
+            <div class="color-swatch" style="background: #5ebfe0"></div>
+            <div class="color-info">
+              <span class="color-name">블릿/스카이</span
+              ><span class="color-hex">#5ebfe0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- THEME 3 -->
+      <div class="theme-card t3-card">
+        <div class="theme-title">3. 빈티지 노스탤지어 (Retro Film)</div>
+        <div class="theme-concept">
+          바랜 세피아와 딥 오션 블루가 어우러져 한 편의 아날로그 영화 같은
+          묵직함과 향수를 자극합니다.
+        </div>
+
+        <div class="preview-box t3-box">
+          <h3>빛바랜 사진첩의 아카이브</h3>
+          <div class="sub-text">Collection Vol. 17 • 무채색의 기록</div>
+          <p>
+            아주 깊은 에스프레소 브라운 컬러의 텍스트가 종이 질감의 크림 베이스
+            위에서 서정적인 서사를 전달합니다. 클래식 포트폴리오에 이상적인
+            조화입니다.
+          </p>
+
+          <ul>
+            <li>그레이시 라벤더 톤의 리스트 장식 요소</li>
+            <li>과하지 않은 빈티지 무드의 정수</li>
+          </ul>
+
+          <blockquote>"오래된 것들은 저마다의 속도로 숨을 쉰다."</blockquote>
+
+          <div class="btn-group">
+            <button class="btn t3-btn-primary">아카이브 보기</button>
+            <span class="tag t3-tag">#클래식</span>
+            <span class="tag t3-tag">#빈티지</span>
+          </div>
+        </div>
+
+        <div class="palette-grid">
+          <div class="color-chip">
+            <div class="color-swatch" style="background: #e8e6e1"></div>
+            <div class="color-info">
+              <span class="color-name">배경</span
+              ><span class="color-hex">#E8E6E1</span>
+            </div>
+          </div>
+          <div class="color-chip">
+            <div class="color-swatch" style="background: #e2e2e2"></div>
+            <div class="color-info">
+              <span class="color-name">블록 배경</span
+              ><span class="color-hex">#E2E2E2</span>
+            </div>
+          </div>
+          <div class="color-chip">
+            <div class="color-swatch" style="background: #30251c"></div>
+            <div class="color-info">
+              <span class="color-name">본문 텍스트</span
+              ><span class="color-hex">#30251C</span>
+            </div>
+          </div>
+          <div class="color-chip">
+            <div class="color-swatch" style="background: #1c4763"></div>
+            <div class="color-info">
+              <span class="color-name">클래식 블루</span
+              ><span class="color-hex">#1C4763</span>
+            </div>
+          </div>
+          <div class="color-chip">
+            <div class="color-swatch" style="background: #9d885d"></div>
+            <div class="color-info">
+              <span class="color-name">골드 엑센트</span
+              ><span class="color-hex">#9D885D</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- THEME 4 -->
+      <div class="theme-card t4-card">
+        <div class="theme-title">4. 시티 팝 석양 (City Pop Sunset)</div>
+        <div class="theme-concept">
+          여름날 해 질 무렵, 도심 속 빌딩 사이로 번지는 노온 코랄과 로맨틱
+          핑크의 감각적인 무대입니다.
+        </div>
+
+        <div class="preview-box t4-box">
+          <h3>도시의 밤이 켜지는 순간</h3>
+          <div class="sub-text">Track 04 • Midnight Summer Radio</div>
+          <p>
+            매트한 다크 챠콜과 네이비 계열의 배경 위에서 네온 코랄 살구빛과 피치
+            핑크가 드라마틱하게 깨어나며 트렌디하고 화려한 비주얼을 완성합니다.
+          </p>
+
+          <ul>
+            <li>네온 빛을 머금은 블루라벤더 포인트</li>
+            <li>감각적인 커머스 및 팝 문화를 위한 매핑</li>
+          </ul>
+
+          <blockquote>
+            "붉게 물든 빌딩 숲 사이로 베이스라인이 흐른다."
+          </blockquote>
+
+          <div class="btn-group">
+            <button class="btn t4-btn-primary">스트리밍 시작</button>
+            <span class="tag t4-tag">#시티팝</span>
+            <span class="tag t4-tag">#트렌디</span>
+          </div>
+        </div>
+
+        <div class="palette-grid">
+          <div class="color-chip">
+            <div class="color-swatch" style="background: #2c313c"></div>
+            <div class="color-info">
+              <span class="color-name">배경</span
+              ><span class="color-hex">#2C313C</span>
+            </div>
+          </div>
+          <div class="color-chip">
+            <div class="color-swatch" style="background: #3c4f6a"></div>
+            <div class="color-info">
+              <span class="color-name">블록 배경</span
+              ><span class="color-hex">#3C4F6A</span>
+            </div>
+          </div>
+          <div class="color-chip">
+            <div class="color-swatch" style="background: #e1edf6"></div>
+            <div class="color-info">
+              <span class="color-name">본문 텍스트</span
+              ><span class="color-hex">#E1EDF6</span>
+            </div>
+          </div>
+          <div class="color-chip">
+            <div class="color-swatch" style="background: #f38c78"></div>
+            <div class="color-info">
+              <span class="color-name">네온 코랄</span
+              ><span class="color-hex">#f38c78</span>
+            </div>
+          </div>
+          <div class="color-chip">
+            <div class="color-swatch" style="background: #d3889c"></div>
+            <div class="color-info">
+              <span class="color-name">로즈 핑크</span
+              ><span class="color-hex">#d3889c</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

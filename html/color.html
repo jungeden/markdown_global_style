@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Color Palette Comparison</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f4f4f4;
+        padding: 40px;
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .palette-group {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 35px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      }
+
+      .palette-title {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+
+      .compare {
+        display: flex;
+        gap: 30px;
+      }
+
+      .palette {
+        flex: 1;
+      }
+
+      .palette h3 {
+        text-align: center;
+        margin-bottom: 10px;
+      }
+
+      .colors {
+        display: flex;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid #ddd;
+      }
+
+      .color {
+        flex: 1;
+        height: 150px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding: 10px;
+        font-weight: bold;
+        font-size: 13px;
+        text-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+      }
+
+      .single {
+        display: flex;
+      }
+
+      @media (max-width: 900px) {
+        .compare {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Color Palette Comparison</h1>
+
+    <div id="container"></div>
+
+    <script>
+      const palettes = [
+        {
+          number: 1,
+          left: ["#0B1838", "#4D4177", "#3A60A0", "#88A5C0", "#C8DDF5"],
+          right: ["#0E1836", "#4C4173", "#435F9A", "#8EA4DA", "#CCDBF3"],
+        },
+
+        {
+          number: 2,
+          left: ["#344979", "#5D6DA5", "#9896BB", "#C6C6E8", "#F7E5EB"],
+          right: ["#384776", "#606DA2", "#9896B8", "#C6C6E5", "#F5E6EB"],
+        },
+
+        {
+          number: 3,
+          left: ["#5D5A53", "#959595", "#95C8CC", "#B9CECE", "#E5E3DE"],
+          right: ["#5C5A54", "#959595", "#9FC6CC", "#BDCDCE", "#E4E3DE"],
+        },
+
+        {
+          number: 4,
+          left: ["#0096A5", "#4CBAD5", "#9BC6C0", "#B6DBE5", "#D7B4D2"],
+          right: ["#4294A3", "#6EBAD3", "#A4C5BF", "#BDDAE3", "#E4DED7"],
+        },
+
+        {
+          number: 5,
+          left: ["#0097D0", "#5EBFE0", "#A6B7DD", "#A4CDD1", "#CBDBE1"],
+          right: ["#4294CB", "#78BDDD", "#A8B6DA", "#ACCCD0", "#CFDAE1"],
+        },
+
+        {
+          number: 6,
+          left: ["#36584B", "#52796C", "#819685", "#C3C0AA", "#EFEADA"],
+          right: ["#42574B", "#5B786D", "#879A87", "#C1C0AB", "#EFEADB"],
+        },
+
+        {
+          number: 7,
+          left: ["#004865", "#316177", "#606776", "#8C8980", "#D3C0AA"],
+          right: ["#1C4763", "#3D6075", "#616775", "#8B8981", "#CFC0AC"],
+        },
+
+        {
+          number: 8,
+          left: ["#5B5C5E", "#697D7B", "#8C9F96", "#BFB09B", "#D0CFCA"],
+          right: ["#5C5C5E", "#6E7C7B", "#909F97", "#BDB19E", "#D0CFCB"],
+        },
+
+        {
+          number: 9,
+          left: ["#AB9B8E", "#8690A2", "#D2C296", "#BDD1D3", "#E0DECD"],
+          right: ["#A99D90", "#898EA2", "#D0C29B", "#C0CFD3", "#E0DECF"],
+        },
+
+        {
+          number: 10,
+          left: ["#ABC0F6", "#C7D6F7", "#D5D9F2", "#E4E2F8", "#E1EDF6"],
+          right: ["#AFBFF1", "#C9D4F1", "#D5DAEE", "#E3E4F6", "#E5EDF3"],
+        },
+
+        {
+          number: 11,
+          left: ["#809BC4", "#B9B0D6", "#F5CFE9", "#DCEAF9", "#EDEBFA"],
+          right: ["#849AC0", "#B6B1D2", "#EFD0E7", "#E0EAF9", "#EEECFA"],
+        },
+
+        {
+          number: 12,
+          left: ["#262E4C", "#45538A", "#724972", "#B199DB", "#E9CCD3"],
+          right: ["#282E49", "#485386", "#6C4B70", "#AE9AD6", "#E4CCD3"],
+        },
+
+        {
+          number: 13,
+          left: ["#796380", "#677CAA", "#F38C78", "#DF9BA8", "#E9A9A8"],
+          right: ["#76647F", "#6B7DA6", "#E5927E", "#D59EA8", "#DFACA9"],
+        },
+
+        {
+          number: 14,
+          left: ["#37516C", "#9C8CA6", "#D3889C", "#F69D92", "#E5C0B9"],
+          right: ["#3C4F6A", "#998CA4", "#C88B9C", "#E8A194", "#DFC1BA"],
+        },
+
+        {
+          number: 15,
+          left: ["#394045", "#5D696D", "#A0B2C7", "#C1C2C2", "#E5E8EB"],
+          right: ["#393F44", "#60696C", "#A3B1C6", "#C1C3C2", "#E5E8EB"],
+        },
+
+        {
+          number: 16,
+          left: ["#2B313D", "#4E607C", "#A5B1C3", "#BCBCBE", "#DFDFDF"],
+          right: ["#2C313C", "#525F7A", "#A8B1C2", "#BCBCBE", "#DFDFDF"],
+        },
+
+        {
+          number: 17,
+          left: ["#5A5840", "#888A7F", "#B9B6A7", "#C4CACA", "#E2E2E2"],
+          right: ["#5A5843", "#888A80", "#B8B6A8", "#C5CACA", "#E2E2E2"],
+        },
+
+        {
+          number: 18,
+          left: ["#31241B", "#5A4325", "#A18657", "#AA9A80", "#D9CBB0"],
+          right: ["#30251C", "#57452A", "#9D885D", "#A79A84", "#D7CBB4"],
+        },
+
+        {
+          number: 19,
+          left: ["#434017", "#777C43", "#8F7425", "#A6C2C6", "#E1DBCD"],
+          right: ["#42401D", "#787C49", "#8B7534", "#ABC1C5", "#E0DBCE"],
+        },
+
+        {
+          number: 20,
+          single: ["#3E4066", "#5E5F8B", "#141635", "#202449", "#101126"],
+        },
+
+        {
+          number: 21,
+          single: ["#2E3840", "#75726F", "#9DAAB2", "#E1D5C8", "#E8E6E1"],
+        },
+      ];
+
+      const container = document.getElementById("container");
+
+      function createPalette(title, colors) {
+        const wrap = document.createElement("div");
+        wrap.className = "palette";
+
+        const h = document.createElement("h3");
+        h.textContent = title;
+
+        const row = document.createElement("div");
+        row.className = "colors";
+
+        colors.forEach((c) => {
+          const div = document.createElement("div");
+          div.className = "color";
+          div.style.background = c;
+
+          const rgb = parseInt(c.substring(1), 16);
+          const r = (rgb >> 16) & 255;
+          const g = (rgb >> 8) & 255;
+          const b = rgb & 255;
+
+          const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+
+          div.style.color = brightness > 150 ? "#000" : "#fff";
+          div.textContent = c;
+
+          row.appendChild(div);
+        });
+
+        wrap.appendChild(h);
+        wrap.appendChild(row);
+
+        return wrap;
+      }
+
+      palettes.forEach((p) => {
+        const group = document.createElement("div");
+        group.className = "palette-group";
+
+        const title = document.createElement("div");
+        title.className = "palette-title";
+        title.textContent = `Palette ${p.number}`;
+
+        group.appendChild(title);
+
+        if (p.single) {
+          const single = document.createElement("div");
+          single.className = "single";
+
+          single.appendChild(createPalette(`${p.number}`, p.single));
+
+          group.appendChild(single);
+        } else {
+          const compare = document.createElement("div");
+          compare.className = "compare";
+
+          compare.appendChild(createPalette(`${p.number}-1`, p.left));
+          compare.appendChild(createPalette(`${p.number}-2`, p.right));
+
+          group.appendChild(compare);
+        }
+
+        container.appendChild(group);
+      });
+    </script>
+  </body>
+</html>
