@@ -1,158 +1,751 @@
+/*
+ * Gruvbox Material (Dark) 기반 코드 블록 색상표.
+ *
+ * 구조:
+ *   1) 팔레트 변수 (--gm-*)            : 실제 색상 값
+ *   2) 역할 변수 (--hl-*)              : "무엇에 어떤 색을 쓸지" 기본값
+ *   3) 역할 클래스                     : 역할 변수를 color로 연결 (수정할 일 거의 없음)
+ *   4) 언어별 덮어쓰기 (.hl-lang-*)    : 언어마다 바꿀 역할 변수만 다시 정의  ← 주로 여기를 수정
+ *   5) Markdown 코드 블록 전용
+ *   6) 토큰 type별 세부 지정 (.hl-tok-*)
+ */
+
+/* 
+
+*/
+
+/* ═══ 1) 팔레트 ═══ */
 :root {
-  /* --bg-color: #e1edf6; */
-  /* --bg-color: #202020; */
+  --gm-black: #282828; /* 0  배경/블랙 텍스트 */
+  --gm-red: #ea6962; /* 1  함수 등 */
+  --gm-green: #a9b665; /* 2  */
+  --gm-yellow: #d8a657; /* 3  */
+  --gm-blue: #83a598; /* 4  */
+  --gm-magenta: #d3869b; /* 5  */
+  --gm-cyan: #89b482; /* 6  */
+  --gm-white: #d4be98; /* 7  */
+  --gm-gray: #7c6f64; /* 8  */
+  --gm-orange: #f28b37; /* 9  */
 
-  --bg-color: #2a2a2b;
-  /* --bg-color: #2f3031; */
+  /* 10~14: 1~6과 같은 HEX. "강조" 용도 별칭 */
+  --gm-bright-red: #ea6962;
+  --gm-bright-green: #a9b665;
+  --gm-bright-yellow: #d8a657;
+  --gm-bright-blue: #7daea3;
+  --gm-bright-magenta: #d3869b;
+  --gm-bright-cyan: #8ec07c;
+  --gm-bright-white: #ddc7a1; /* 16 */
 
-  /* --main-text-color: #849ac0; */
-  /* --main-text-color: #e4ded7; */
-  --main-text-color: #e1edf6;
-  --border-color: #e4e2f8;
+  --gm-white-1: #bdae93;
+  --gm-white-2: #d5c4a1;
+  --gm-white-3: #ebdbb2;
+  --gm-white-4: #fbf1c7;
 
-  --h1-text-color: #abc0f6;
-  --h1-text-shadow-secode: var(--pre-bg);
-  --h1-text-shadow-third: var(--pre-label-light-pink);
+  --gm-li-white-1: #d9c6a7;
+  --gm-li-white-2: #c1ae94;
+  --gm-li-white-3: #ae9a7c;
+  --gm-li-white-4: #ac9471;
+  /* ═══ 2) 역할 변수 기본값 (모든 언어 공통) ═══ */
+  --hl-text: var(--gm-white);
+  --hl-identifier: var(--gm-bright-white);
+  --hl-keyword: var(
+    --gm-bright-red
+  ); /* 키워드(if, def, return ...): 특수 키워드 */
+  --hl-constant: var(--gm-magenta); /* 상수, 숫자 */
+  --hl-builtin: var(--gm-green); /* 내장 함수/객체 (print, len, console ...): */
+  --hl-function: var(--gm-bright-green); /* 함수 이름: */
+  --hl-type: var(--gm-blue); /* 타입/클래스/네임스페이스: */
+  --hl-string: var(--gm-yellow); /* 문자열: (표: Vim 함수/문자열) */
+  --hl-regex: var(--gm-bright-cyan); /* 정규식: */
+  --hl-comment: var(--gm-gray); /* 주석: + 기울임 (표: 주석) */
+  --hl-operator: var(--gm-orange); /* 연산자: (표: 연산자) */
+  --hl-property: var(--gm-bright-green); /* JSON 키, CSS 속성 */
+  --hl-selector: var(--gm-red); /* CSS 선택자: */
+  --hl-entity: var(--gm-cyan); /* HTML 엔티티 (&amp; &lt;): */
 
-  --h2-text-color: #c7d6f7;
-  --h3-text-color: #d5d9f2;
-  --h4-text-color: #e4e2f8;
-  --h5-text-color: #bddae3;
-  --h6-text-color: #a8b6da;
+  /* 구두점 (이 6개를 언어별로 다르게 줄 수 있다) */
+  --hl-punct: var(--gm-white); /* 그 외 기호 */
+  --hl-brace: var(--gm-white); /* { } */
+  --hl-bracket: var(--gm-white); /* [ ] */
+  --hl-paren: var(--gm-white); /* ( ) */
+  --hl-separator: var(--gm-white); /* , ; */
+  --hl-colon: var(--gm-white); /* : */
+  --hl-dot: var(--gm-white); /* . */
+
+  /* HTML/XML */
+  --hl-tag: var(--gm-orange);
+  --hl-tag-punct: var(--gm-green); /* < > / */
+  --hl-attr-name: var(--gm-yellow);
+  --hl-attr-eq: var(--gm-green); /* = */
+  --hl-attr-quote: var(--gm-green); /* " ' */
+}
+
+/* ═══ 3) 역할 클래스 ═══ */
+pre code.hl-custom-code,
+pre code .hl-custom-root,
+pre code .hl-custom-plain-text,
+pre code .hl-custom-html-text,
+pre code .hl-custom-md-text {
+  color: var(--hl-text);
+}
+
+pre code .hl-custom-other {
+  color: var(--hl-text);
+} /* 분류 안 된 토큰: 부모 색 상속 -> text색상 */
+pre code .hl-custom-identifier {
+  color: var(--gm-white-2);
+  /* color: var(--gm-bright-white); */
+}
+
+/* 키워드(if, def, return ...): 특수 키워드 */
+pre code .hl-custom-keyword {
+  color: var(--hl-keyword);
+  /* font-weight: 600; */
+}
+/* 상수, 숫자 */
+pre code .hl-custom-constant,
+pre code .hl-custom-number {
+  color: var(--hl-constant);
+}
+/* 내장 함수/객체 (print, len, console ...): */
+pre code .hl-custom-builtin {
+  color: var(--hl-builtin);
+}
+/* 함수 이름: */
+pre code .hl-custom-function {
+  color: var(--hl-function);
+}
+pre code .hl-custom-type {
+  color: var(--hl-type);
+}
+pre code .hl-custom-string {
+  color: var(--hl-string);
+}
+pre code .hl-custom-regex {
+  color: var(--hl-regex);
+}
+pre code .hl-custom-comment {
+  color: var(--hl-comment);
+  font-style: italic;
+}
+pre code .hl-custom-operator {
+  color: var(--hl-operator);
+}
+pre code .hl-custom-property {
+  color: var(--hl-property);
+}
+pre code .hl-custom-selector {
+  color: var(--hl-selector);
+}
+pre code .hl-custom-entity {
+  color: var(--hl-entity);
+}
+
+/* 구두점 */
+pre code .hl-custom-punctuation {
+  color: var(--hl-punct);
+}
+pre code .hl-custom-brace {
+  color: var(--hl-brace);
+}
+pre code .hl-custom-bracket {
+  color: var(--hl-bracket);
+}
+pre code .hl-custom-paren {
+  color: var(--hl-paren);
+}
+pre code .hl-custom-separator {
+  color: var(--hl-separator);
+}
+pre code .hl-custom-colon {
+  color: var(--hl-colon);
+}
+pre code .hl-custom-dot {
+  color: var(--hl-dot);
+}
+
+/* HTML/XML */
+pre code .hl-custom-tag {
+  color: var(--hl-tag);
+}
+pre code .hl-custom-tag-punct {
+  color: var(--hl-tag-punct);
+}
+pre code .hl-custom-attr-eq {
+  color: var(--hl-attr-eq);
+}
+pre code .hl-custom-attr-quote {
+  color: var(--hl-attr-quote);
+}
+pre code .hl-tok-attr-name {
+  color: var(--hl-attr-name);
+}
+
+/* Python import 자동 분석 */
+pre code .hl-custom-python-module {
+  color: var(--gm-blue);
+} /* import numpy 의 numpy */
+pre code .hl-custom-python-alias {
+  color: var(--gm-cyan);
+} /* as np 의 np */
+pre code .hl-custom-python-imported {
+  color: var(--gm-blue);
+} /* from x import wavfile 의 wavfile */
+pre code .hl-custom-python-member {
+  color: var(--gm-bright-green);
+} /* .read(), .float32, .reshape(), .shape */
+pre code .hl-custom-f-string-prefix {
+  color: var(--gm-blue);
+}
+pre code .hl-custom-unit {
+  color: var(--gm-orange);
+}
+pre code .hl-custom-c-type {
+  color: var(--gm-blue);
+}
+pre code .hl-custom-c-typedef {
+  color: var(--gm-red);
+}
+pre code .hl-custom-c-struct,
+pre code .hl-custom-c-type-reference {
+  color: var(--gm-cyan);
+}
+pre code .hl-custom-c-type-alias {
+  color: var(--gm-blue);
+}
+pre code .hl-custom-c-variable {
+  color: var(--gm-white);
+}
+pre code .hl-custom-c-constant {
+  color: var(--gm-magenta);
+}
+pre code .hl-custom-c-format {
+  color: var(--gm-bright-green);
+}
+pre code .hl-custom-c-delimiter-0 {
+  color: var(--gm-red);
+}
+pre code .hl-custom-c-delimiter-1 {
+  color: var(--gm-yellow);
+}
+pre code .hl-custom-c-delimiter-2 {
+  color: var(--gm-bright-green);
+}
+pre code .hl-custom-c-delimiter-3 {
+  color: var(--gm-blue);
+}
+
+/* JS/TS 괄호는 중첩 단계별로 순환한다. --gm-red는 사용하지 않는다. */
+pre code .hl-custom-js-delimiter-0 {
+  color: var(--gm-yellow);
+}
+pre code .hl-custom-js-delimiter-1 {
+  color: var(--gm-blue);
+}
+pre code .hl-custom-js-delimiter-2 {
+  color: var(--gm-magenta);
+}
+pre code .hl-custom-js-delimiter-3 {
+  color: var(--gm-cyan);
+}
+pre code .hl-custom-js-delimiter-4 {
+  color: var(--gm-bright-green);
+}
+
+/* CSS selector의 구성 요소 */
+
+pre code .hl-custom-css-element {
+  color: var(--gm-yellow);
+}
+pre code .hl-custom-css-id,
+pre code .hl-custom-css-id-prefix {
+  color: var(--gm-magenta);
+}
+pre code .hl-custom-css-class {
+  color: var(--gm-red);
+}
+pre code .hl-custom-css-pseudo {
+  color: var(--gm-magenta);
+}
+pre code .hl-custom-css-punctuation {
+  color: var(--gm-gray);
+}
+pre code .hl-custom-css-constant {
+  color: var(--gm-bright-green);
+}
+pre code .hl-custom-css-custom-property {
+  color: var(--gm-white);
+}
+
+/* HTML doctype */
+pre code .hl-custom-doctype-tag {
+  color: var(--gm-orange);
+}
+pre code .hl-custom-doctype-name {
+  color: var(--gm-yellow);
+}
+
+/* SQL 식별자: 일반 / 테이블 / 컬럼 */
+pre code .hl-custom-sql-identifier {
+  color: var(--gm-blue);
+}
+pre code .hl-custom-sql-table {
+  color: var(--gm-bright-green);
+}
+pre code .hl-custom-sql-column {
+  color: var(--gm-cyan);
+}
+pre code .hl-custom-sql-connection {
+  color: var(--gm-white);
+}
+
+/* ═══ 4) 언어별 덮어쓰기 ═══
+ * 클래스 이름 규칙: .hl-lang-<언어>
+ *   python javascript typescript bash sql swift json yaml markup(html/xml) css
+ *   markdown java c cpp php ruby go rust plain(txt/언어 미지정)
+ * 바꾸고 싶은 역할 변수만 적으면 된다. 적지 않은 변수는 2)의 기본값을 쓴다.
+ */
+
+/* C 계열/스크립트 언어 공통: */
+.hl-lang-python,
+.hl-lang-java,
+.hl-lang-swift,
+.hl-lang-ruby,
+.hl-lang-go,
+.hl-lang-rust {
+  --hl-punct: var(--gm-yellow); /* 그 외 기호 */
+  --hl-brace: var(--gm-bright-green); /* { } */
+  --hl-bracket: var(--gm-yellow); /* [ ] */
+  --hl-paren: var(--gm-yellow); /* ( ) */
+}
+
+.hl-lang-bash {
+  --hl-separator: var(--gm-gray); /* , */
+  --hl-colon: var(--gm-gray); /* : */
+}
+.hl-lang-c,
+.hl-lang-cpp {
+  --hl-punct: var(--gm-yellow); /* 그 외 기호 */
+  --hl-brace: var(--gm-red); /* { } */
+  --hl-bracket: var(--gm-red); /* [ ] */
+  --hl-paren: var(--gm-red); /* ( ) */
+}
+/* C의 제어 키워드는 기본 텍스트색으로, typedef/자료형/전처리기는 위 전용 클래스로 처리한다. */
+pre code .hl-lang-c .hl-custom-keyword {
+  color: var(--gm-white);
+}
+pre code .hl-lang-c .hl-tok-directive {
+  color: var(--gm-red);
+}
+
+.hl-lang-php {
+  --hl-keyword: var(--gm-red); /* SELECT FROM WHERE */
+  --hl-function: var(--gm-blue); /* COUNT SUM */
+  --hl-tag: var(--gm-orange);
+  --hl-tag-punct: var(--gm-bright-green);
+  --hl-attr-name: var(--gm-bright-green);
+  --hl-attr-eq: var(--gm-bright-green);
+  --hl-attr-quote: var(--gm-bright-yellow);
+
+  --hl-property: var(--gm-cyan); /* "version" 키 */
+  --hl-selector: var(--gm-bright-green);
+  --hl-operator: var(--gm-orange);
+  --hl-brace: var(--gm-red); /* { } */
+  --hl-bracket: var(--gm-yellow); /* [ ] */
+  --hl-separator: var(--gm-white); /* , */
+  --hl-colon: var(--gm-white); /* : */
+  --hl-identifier: var(--gm-bright-green);
+}
+
+.hl-lang-typescript,
+.hl-lang-javascript {
+  --hl-regex: var(--gm-bright-yellow);
+  --hl-punct: var(--gm-yellow); /* 그 외 기호 */
+  --hl-brace: var(--gm-yellow); /* { } */
+  --hl-bracket: var(--gm-white); /* [ ] */
+  /* ( ) */
+  --hl-paren: inhert;
+  /* --hl-paren: var(--gm-yellow); */
+}
+/* ── JSON ── "version", 문자열, 숫자 */
+.hl-lang-json {
+  --hl-property: var(--gm-green); /* "version" 키 */
+  --hl-brace: var(--gm-yellow); /* { } */
+  --hl-bracket: var(--gm-yellow); /* [ ] */
+  --hl-separator: var(--gm-gray); /* , */
+  --hl-colon: var(--gm-gray); /* : */
+}
+/* true/false/null은 키워드(굵게) 대신 상수 색 */
+pre code .hl-lang-json .hl-tok-boolean,
+pre code .hl-lang-json .hl-tok-null {
+  color: var(--gm-magenta);
+  /* font-weight: 400; */
+}
+
+/* ── SQL ── */
+.hl-lang-sql {
+  --hl-keyword: var(--gm-red); /* SELECT FROM WHERE */
+  --hl-function: var(--gm-blue); /* COUNT SUM */
+  --hl-identifier: var(--gm-bright-green); /* 테이블/컬럼 이름 */
+  --hl-operator: var(--gm-orange); /* = <> AND OR LIKE */
+  --hl-paren: var(--gm-red); /* ( ) */
+  --hl-separator: var(--gm-white); /* , ; */
+  --hl-dot: var(--gm-bright-white); /* table.column 의 . */
+}
+pre code .hl-lang-sql .hl-tok-variable {
+  color: var(--gm-blue);
+} /* @변수 */
+
+/* ── YAML ── 키는 Blue, 기호(- : |)는 Cyan */
+.hl-lang-yaml {
+  --hl-punct: var(--gm-cyan);
+}
+pre code .hl-lang-yaml .hl-tok-key {
+  color: var(--gm-blue);
+  /* font-weight: 400; */
+}
+
+/* ── HTML/XML ── */
+.hl-lang-markup {
+  --hl-tag: var(--gm-orange);
+  --hl-tag-punct: var(--gm-bright-green);
+  --hl-attr-name: var(--gm-bright-green);
+  --hl-attr-eq: var(--gm-bright-green);
+  --hl-attr-quote: var(--gm-bright-yellow);
+
+  --hl-property: var(--gm-cyan); /* "version" 키 */
+  --hl-selector: var(--gm-bright-green);
+  --hl-operator: var(--gm-orange);
+  --hl-brace: var(--gm-red); /* { } */
+  --hl-bracket: var(--gm-yellow); /* [ ] */
+  --hl-separator: var(--gm-gray); /* , */
+  --hl-colon: var(--gm-gray); /* : */
+}
+
+/* ── CSS ── 속성은 선택자 중괄호 */
+.hl-lang-css {
+  --hl-property: var(--gm-cyan);
+  --hl-selector: var(--gm-bright-green);
+  --hl-brace: var(--gm-red);
+  --hl-paren: var(--gm-yellow);
+  --hl-separator: var(--gm-gray);
+  --hl-colon: var(--gm-gray);
+}
+
+/* VS Code/사용자 미리보기 테마의 코드 색상보다 우선한다. */
+pre code .hl-lang-css .hl-custom-separator,
+pre code .hl-lang-css .hl-custom-colon,
+pre code .hl-lang-css .hl-custom-dot,
+pre code .hl-lang-css .hl-custom-css-punctuation {
+  color: var(--gm-gray) !important;
+}
+pre code .hl-lang-css .hl-custom-css-class {
+  color: var(--gm-red) !important;
+}
+pre code .hl-lang-css .hl-custom-css-element,
+pre code .hl-lang-css .hl-custom-css-id,
+pre code .hl-lang-css .hl-custom-css-id-prefix {
+  color: var(--gm-magenta) !important;
+}
+pre code .hl-lang-css .hl-custom-css-pseudo {
+  color: var(--gm-yellow) !important;
+}
+
+/* ── 그 외 언어에서 따로 바꾸고 싶다면 아래 형식으로 추가 ──
+.hl-lang-rust {
+  --hl-brace: var(--gm-magenta);
+}
+*/
+
+/* ═══ 5) Markdown 코드 블록 ═══ */
+pre code .hl-custom-md-heading {
+  color: var(--gm-red);
+  /* font-weight: 700; */
+}
+pre code .hl-custom-md-bold {
+  color: var(--gm-yellow);
+  font-weight: 700;
+}
+pre code .hl-custom-md-italic {
+  color: var(--gm-white);
+  font-style: italic;
+}
+pre code .hl-custom-md-strike {
+  color: var(--gm-gray);
+  text-decoration: line-through;
+}
+pre code .hl-custom-md-list {
+  color: var(--gm-cyan);
+}
+pre code .hl-custom-md-quote {
+  color: var(--gm-bright-white);
+  font-style: italic;
+}
+pre code .hl-custom-md-hr {
+  color: var(--gm-gray);
+}
+pre code .hl-custom-md-code {
+  color: var(--gm-green);
+  background: var(--gm-black);
+  border-radius: 3px;
+}
+pre code .hl-custom-md-code-lang {
+  color: var(--gm-yellow);
+}
+pre code .hl-custom-md-link {
+  color: var(--gm-blue);
+  text-decoration: underline;
+  font-family: var(--font-body);
+}
+pre code .hl-custom-md-table {
+  color: var(--gm-white);
+}
+
+/* ═══ 6) 토큰 type별 세부 지정 (hl-tok-<type>, 파일 뒤쪽에 둘 것) ═══ */
+pre code .hl-tok-parameter {
+  color: var(--gm-bright-cyan);
+} /* 셸 옵션 -r --force */
+pre code .hl-tok-environment {
+  color: var(--gm-cyan);
+} /* $PATH */
+pre code .hl-tok-shebang {
+  color: var(--gm-gray);
+} /* #!/bin/bash */
+pre code .hl-tok-decorator {
+  color: var(--gm-blue);
+  font-style: italic;
+} /* @decorator */
+pre code .hl-tok-triple-quoted-string {
+  color: var(--gm-yellow);
+  font-style: italic;
+} /* docstring */
+pre code .hl-tok-interpolation-punctuation {
+  color: var(--gm-blue);
+} /* f-string { } , ${ } */
+pre code .hl-tok-atrule {
+  color: var(--gm-red);
+} /* @media */
+pre code .hl-tok-important {
+  color: var(--gm-red);
+  font-weight: 600;
+} /* !important */
+pre code .hl-tok-directive,
+pre code .hl-tok-macro {
+  color: var(--gm-red);
+} /* #include */
+pre code .hl-tok-directive-hash {
+  color: var(--gm-red);
+}
+pre code .hl-tok-inserted {
+  color: var(--gm-green);
+} /* diff + */
+pre code .hl-tok-deleted {
+  color: var(--gm-red);
+} /* diff - */
+
+/*
+ * Markdown Preview Theme — Gruvbox Material Dark (hard)
+ *
+ * 구조는 기존 테마를 그대로 유지하고, 색만 Gruvbox Material 팔레트로 바꿨다.
+ *   1) 팔레트(--gm-*)      : 지정한 포인트 컬러 + 바탕/중립색
+ *   2) 기존 변수 이름 유지  : 값만 팔레트로 교체 (규칙 코드는 거의 그대로)
+ *   3) 하드코딩 색 교체     : p 카드, pre, pre 라벨의 배경/그림자
+ *
+ * 색 역할 요약
+ *   바탕 ........ bg-0 (페이지) / bg-1~2 (카드, 인용) / bg-dim (코드 안쪽)
+ *   본문 ........ white           제목 ........ h1 orange · h2 yellow · h3 green · h4 blue · h5 magenta · h6 cyan
+ *   링크 ........ blue (hover cyan, visited magenta)
+ *   굵게 ........ orange          기울임 ...... magenta       취소선 ...... red
+ *   인라인 코드 .. green           인용 ........ orange 막대    표 헤더 ..... orange
+ */
+
+:root {
+  /* ═══ 1) 팔레트: 포인트 컬러 ═══ */
+
+  /* ═══ 1-2) 팔레트: 바탕/중립색 (Gruvbox Material Dark, hard contrast) ═══ */
+  --gm-bg-dim: #1d2021; /* 가장 어두운 바탕: 코드 안쪽, 인라인 코드 */
+  --gm-bg-0: #202020; /* 페이지 바탕 */
+  --gm-bg-1: #282828; /* 카드/pre 바탕 (= gm-black) */
+  --gm-bg-2: #32302f; /* 한 단계 밝은 카드 */
+  --gm-bg-3: #3c3836;
+  --gm-bg-4: #504945;
+  --gm-bg-5: #665c54; /* 테두리, 호버 */
+  --gm-bg-6: #7c6f64;
+  --gm-gray-1: #928374; /* 보조 텍스트 */
+  --gm-gray-2: #a89984; /* 보조 텍스트(밝게) */
+
+  /* ═══ 2) 기존 변수 (이름 유지, 값만 교체) ═══ */
+  --bg-color: var(--gm-bg-0);
+
+  --bg-dark-1: var(--gm-bg-dim);
+  --bg-dark-2: var(--gm-bg-1);
+
+  --bg-light-1: var(--gm-bg-2);
+  --bg-light-2: var(--gm-bg-3);
+
+  --main-text-color: var(--gm-white);
+
+  --box-bg-1: var(--gm-bg-2);
+  --box-bg-2: var(--gm-bg-3);
+  --box-bg-3: var(--gm-bg-4);
+  --box-bg-4: var(--gm-bg-dim);
+  --box-bg-5: var(--gm-bg-5);
+
+  --code-bg-1: var(--gm-bg-dim);
+  --code-bg-2: var(--gm-bg-2);
+  --code-bg-3: var(--gm-bg-3);
+
+  --code-text-color-1: var(--gm-bright-white);
+  --code-text-color-2: var(--gm-white);
+  --code-text-color-3: var(--gm-gray-2);
+  --code-text-color-4: var(--gm-gray-1);
+  --code-text-color-5: var(--gm-gray);
+  --code-text-color-6: var(--gm-bg-6);
+
+  --text-color-1: var(--gm-bright-white);
+  --text-color-2: var(--gm-white);
+  --text-color-3: var(--gm-gray-2);
+  --text-color-4: var(--gm-gray-1);
+  --text-color-5: var(--gm-gray);
+
+  --card-bg-1: var(--gm-bg-3);
+  --card-bg-2: var(--gm-bg-5);
+  --card-bg-3: var(--gm-bg-1);
+  --card-bg-4: var(--gm-bg-2);
+
+  --card-border-color: var(--gm-bg-6); /*점선*/
+
+  --card2-bg-1: var(--gm-bg-2);
+  --card2-bg-2: var(--gm-bg-1);
+  --card2-bg-3: var(--gm-bg-3);
+  --card2-border-color-1: var(--gm-bg-4);
+  --card2-border-color-2: var(--gm-bg-6);
+  --card2-border-color-3: var(--gm-bg-5);
+
+  --line-color: var(--gm-bg-5);
+  --line-mark-color: var(--gm-gray);
+
+  /*  */
+
+  /* 제목: 레벨마다 포인트 컬러를 하나씩 */
+  --h-text-color: var(--main-text-color);
+  --h1-text-color: var(--gm-red);
+  --h2-text-color: var(--gm-orange);
+  --h3-text-color: var(--gm-yellow);
+  --h4-text-color: var(--gm-green);
+  --h5-text-color: var(--gm-blue);
+  --h6-text-color: var(--gm-magenta);
+
+  --h1-border-color: var(--text-color-1);
+  --h2-border-color: var(--text-color-2);
+  --h3-border-color: var(--text-color-3);
+  --h4-border-color: var(--text-color-4);
+  --h5-border-color: var(--text-color-5);
 
   --h-strong-text-color: var(--h1-text-shadow-third);
-  --h-border-color: #eeecfa;
-  --h-outline-text-color: #eeecfa;
+  --h-border-color: var(--gm-bg-5);
+  --h-outline-text-color: var(--gm-bright-white);
 
-  --h-blockquote-text-shadow-secode: var(--bg-color);
-  --h-blockquote-text-shadow-third: #4cbad5;
-  /* --h1-blockquote-text-color: ;
-  --h2-blockquote-text-color:;
-  --h3-blockquote-text-color:;
-  --h4-blockquote-text-color:;
-  --h5-blockquote-text-color:;
-  --h6-blockquote-text-color:; */
+  /* 인용문 안 제목의 겹친 그림자 (2단: 인용 배경색, 3단: 회갈색) */
+  --h-blockquote-text-shadow-secode: var(--blockquote-bg);
+  --h-blockquote-text-shadow-third: var(--gm-gray);
 
-  --selection-bg: #efd0e7;
-  --selection-text-color: #0097d0;
-  --selection-border-color: #c7d6f7;
+  --selection-bg: var(--gm-white-2);
+  --selection-text-color: var(--gm-bg-0);
+  --selection-border-color: var(--gm-orange);
 
-  /* --code-bg: #a8b6da;
-  --code-text-color: #eeecfa;
-  --code-border-color: #849ac0; */
+  /* 인라인 코드 (그리고 pre 안쪽 code의 바탕) */
+  --code-bg: var(--gm-bg-2);
+  --code-text-color: var(--gm-white-4);
+  --code-border-color: var(--gm-bg-5);
 
-  /* --code-bg: #2f3031;
-  --code-text-color: #efd0e7;
-  --code-border-color: #e4e2f8; */
+  --pre-bg: var(--gm-bg-1);
+  --pre-border-color: var(--gm-bg-dim);
+  --pre-text-color: var(--gm-white);
 
-  /* --code-bg: #e4e2f8;
-  --code-text-color: #202020;
-  --code-border-color: #202020; */
+  --pre-label-dark: var(--gm-bg-dim);
+  --pre-label-light-pink: var(--gm-magenta);
+  --pre-label-light-blue: var(--gm-blue);
+  --pre-label-light-purple: var(--gm-cyan);
+  --pre-label-light: var(--gm-bright-white);
 
-  /* --code-bg: #e4e2f8;
-  --code-text-color: #efd0e7;
-  --code-border-color: #202020; */
+  --a-text-color: var(--gm-white-1);
+  --a-hover-text-color: var(--gm-white-3);
+  --a-visited-text-color: var(--gm-li-white-4);
 
-  /* --code-bg: #e4e2f8;
-  --code-text-color: #202020;
-  --code-border-color: #efd0e7; */
+  --strong-text-color: var(--gm-white-4);
 
-  --code-bg: #202020;
-  --code-text-color: #efd0e7;
-  --code-border-color: #efd0e7;
+  /* --i-text-color: var(--gm-magenta); */
 
-  /* --pre-bg: #eeecfa;
-  --pre-border-color: #5ebfe0;
-  --pre-text-color: #849ac0; */
+  --blockquote-bg: var(--gm-bg-1);
+  --blockquote-text-color: var(--gm-bright-white);
+  --blockquote-border-color: var(--gm-white);
+  --blockquote-border-left: var(--gm-bright-white);
 
-  --pre-bg: #2f3031;
-  --pre-border-color: #2a2a2b;
-  --pre-text-color: #eeecfa;
+  --del-line-color: var(--gm-red);
 
-  --pre-label-dark: #2a2a2b;
-  --pre-label-light-pink: #efd0e7;
-  --pre-label-light-blue: #5ebfe0;
-  --pre-label-light-purple: #abc0f6;
-  --pre-label-light: #e4ded7;
+  /* 목록:  */
+  --li1-text-color: var(--gm-li-white-1);
+  --li2-text-color: var(--gm-li-white-2);
+  --li3-text-color: var(--gm-li-white-3);
+  --li4-text-color: var(--gm-li-white-4);
 
-  --a-text-color: #4cbad5;
-  --a-hover-text-color: #a8b6da;
-  --a-visited-text-color: #efd0e7;
+  /* 인용문 안의 목록 */
+  --li1-blockquote-text-color: var(--gm-li-white-1);
+  --li2-blockquote-text-color: var(--gm-li-white-2);
+  --li3-blockquote-text-color: var(--gm-li-white-3);
+  --li4-blockquote-text-color: var(--gm-li-white-4);
 
-  --strong-text-color: #abc0f6;
-  /* --i-text-color: #acccd0; */
-  --i-text-color: #bddae3;
+  --li-bg: var(--gm-bg-2);
 
-  --blockquote-bg: #e4ded7;
-  --blockquote-text-color: #0096a5;
-  --blockquote-border-color: #0096a5;
-  --blockquote-border-left: #5ebfe0;
+  --ul-content-color: var(--gm-bright-white);
 
-  --del-line-color: #4cbad5;
+  --checkbox-accent-color: var(--gm-orange);
 
-  /* --li1-text-color: #e1edf6; */
-  /* --li1-text-color: #e4ded7; */
-  /* --li1-text-color: #5ebfe0; */
-  /* --li1-text-color: #efd0e7; */
-  /* --li1-text-color: #5ebfe0; */
-  /* --li3-text-color: #849ac0; */
-  /* --li4-text-color: #b6b1d2; */
+  /* 표: 헤더 orange / 줄무늬 bg-1·bg-2 / 호버 bg-5 */
+  --t-head-bg: var(--gm-bg-3);
+  --t-head-text-color: var(--gm-bright-white);
+  --t-text-color: var(--gm-white);
+  --t-even-bg: var(--gm-bg-1);
+  --t-odd-bg: var(--gm-bg-2);
+  --t-hover-bg: var(--gm-bg-5);
+  --t-hover-text-color: var(--gm-bright-white);
 
-  /* li_1 */
-  /* --li1-text-color: #abc0f6;
-  --li2-text-color: #efd0e7;
-  --li3-text-color: #d5d9f2;
-  --li4-text-color: #849ac0; */
-
-  /* li_2 */
-  /* --li1-text-color: #849ac0;
-  --li2-text-color: #abc0f6;
-  --li3-text-color: #efd0e7;
-  --li4-text-color: #d5d9f2; */
-
-  /* li_3 */
-  --li1-text-color: #e4ded7;
-  --li2-text-color: #abc0f6;
-  --li3-text-color: #efd0e7;
-  --li4-text-color: #d5d9f2;
-
-  --li1-blockquote-text-color: #849ac0;
-  --li2-blockquote-text-color: #b6b1d2;
-  --li3-blockquote-text-color: #5ebfe0;
-  --li4-blockquote-text-color: #a4c5bf;
-
-  --li-bg: #312f31;
-
-  --ul-content-color: #e4e2f8;
-  /* --ul-content-border-color: #e1edf6; */
-  /* --ul-content-border-color: #849ac0; */
-
-  --checkbox-accent-color: #abc0f6;
-
-  --t-head-bg: #c7d6f7;
-  --t-head-text-color: #849ac0;
-  --t-text-color: #b6b1d2;
-  --t-even-bg: #d5d9f2;
-  --t-odd-bg: #e0eaf9;
-  --t-hover-bg: #a8b6da;
-  --t-hover-text-color: #e4ded7;
-
-  --hr: #e4ded7;
+  --hr: var(--gm-bg-5);
 
   --post-text-color: var(--main-text-color);
 
-  --font-body:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
-    sans-serif;
-  --font-h: hahmlet;
-  --font-h1: 바른공군체;
-  --font-a: gugi;
-  --font-em: 나눔바른펜;
-  --font-code: monospace;
-  --font-pre:
-    "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
-  --font-blockquote: hahmlet;
-  --font-li: square;
+  /* --font-code: Menlo; */
+
+  /* --font-code: Monaco; */
+  /* --font-code: "Courier New", monospace; */
+  /* --font-code: Menlo, Monaco, "Courier New", monospace; */
+  /* --font-code: JetBrains Mono, D2Coding, Fira Code; */
+  /* --font-code: JetBrains Mono; */
+  /* --font-code: D2Coding; */
+  /* --font-code: Fira Code; */
+
+  /* --font-body: Monaco; */
+  /* --font-h: cressy; */
+  /* --font-h: var(--font-code); */
+  /* --font-all: 비트로 코어 OTF; */
+  /* --font-all: 사월십육일; */
+  /* --font-all: 양진체; */
+  /* --font-all: 워헤이븐; */
+  /* --font-all: 페이퍼로지; */
+  /* --font-all: "HS산토끼체 2.0"; */
+  /* --font-all: "신라문화체(M)"; */
+  /* --font-all: Y페어링체 OTF; */
+  --font-all: Gowun Dodum;
+  /* --font-all: GowunDodum-Regular; */
+  /* --font-all:  */
+  /* --font-all: 가비아 던; */
+  /* --font-all: Y페어링체 OTF; */
+  --font-h: KMUTTF-HaeongSemiSans;
+  --font-code: TightHangul, EliceDigitalCodingOTF-Bd;
+  /* --font-code: 엘리스 디지털코딩체 OTF; */
+  /* --font-code: var(--font-all); */
+  --font-body: var(--font-all);
 }
 
 /* 
@@ -166,7 +759,7 @@ body {
   color: var(--main-text-color);
 
   font-family: var(--font-body);
-  /* font-family: MyHandwriting; */
+
   line-height: 1.8;
   font-size: 16px;
   padding: 24px;
@@ -179,18 +772,37 @@ body {
 ::selection {
   background-color: var(--selection-bg);
   color: var(--selection-text-color);
-  border-radius: 10%;
+  border-radius: 8px !important;
   border: 1px soild var(--selection-border-color);
   /* color: #d0c29b; */
 }
+/* p:not(:not(p) *) */
+p:not(blockquote p, li p) {
+  font-family: var(--font-body);
+  /* margin-top: 0; */
+  /* margin-bottom: 1.2em; */
+  /* --post-text-color: var(--main-text-color);
+  --post-bg: var(--bg-color); */
 
-p {
-  margin-top: 0;
-  margin-bottom: 1.2em;
-  --post-text-color: var(--main-text-color);
-  --post-bg: var(--bg-color);
+  /* 카드 바탕: bg-1 → bg-2 로 살짝 밝아지는 그라데이션 */
+  /* background: var(--gm-bg-1);
+  background: linear-gradient(320deg, var(--gm-bg-1) 8%, var(--gm-bg-2) 92%);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.24);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border-radius: 8px;
+
+  padding: 15px; */
+  /* text-align: center; */
 }
-
+/* 어두운 바탕에서는 그림자가 잘 안 보이므로 더 진하게 */
+/* p:not(blockquote p, li p):hover {
+  
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.45),
+    0 10px 10px rgba(0, 0, 0, 0.4);
+} */
 /* 
  * ==========================================
  * 2. Headings
@@ -202,122 +814,63 @@ h3,
 h4,
 h5,
 h6 {
-  /* color: var(--main-text-color); */
   font-weight: 800;
   margin-top: 1.5em;
   margin-bottom: 0.5em;
   line-height: 1.3;
-  /* font-family: gugi; */
-  --h-font: var(--font-h);
-  --post-font: var(--h-font);
-  font-family: var(--h-font);
-  /* font-weight: 900; */
-  color: var(--h-text-color);
-  --post-blockquote-text-color: var(--h-blockquote-text-color);
-  /* font-family: square; */
-  /* text-shadow: 4px 4px 0 #ffffff; */
-  /* text-shadow:
-    -3px 0 var(--h-outline-text-color),
-    3px 0 var(--h-outline-text-color),
-    0 -3px var(--h-outline-text-color),
-    0 3px var(--h-outline-text-color),
-    -2.1px -2.1px var(--h-outline-text-color),
-    2.1px -2.1px var(--h-outline-text-color),
-    -2.1px 2.1px var(--h-outline-text-color),
-    2.1px 2.1px var(--h-outline-text-color),
-    -2.8px -1px var(--h-outline-text-color),
-    -2.8px 1px var(--h-outline-text-color),
-    2.8px -1px var(--h-outline-text-color),
-    2.8px 1px var(--h-outline-text-color),
-    -1px -2.8px var(--h-outline-text-color),
-    1px -2.8px var(--h-outline-text-color),
-    -1px 2.8px var(--h-outline-text-color),
-    1px 2.8px var(--h-outline-text-color); */
-
-  /* -webkit-text-stroke: 10px #e1edf664; */
-  /* -webkit-text-stroke: 1px var(--h-border-color); */
-}
-
-h1 strong {
-  color: var(--h1-text-shadow-third);
-  text-shadow:
-    2.5px 2.5px 0px var(--h1-text-shadow-secode),
-    4px 4px 0px var(--h1-text-color);
-  text-transform: uppercase;
-}
-h2 strong,
-h3 strong,
-h4 strong,
-h5 strong,
-h6 strong {
-  font-weight: 900;
-  text-shadow: 0 0 0 black;
-  color: var(--h-strong-text-color);
-  text-transform: uppercase;
-}
-
-h1 em {
-  font-family: var(--font-h1);
-  opacity: 1;
-}
-h2 em,
-h3 em,
-h4 em,
-h5 em,
-h6 em {
   font-family: var(--font-h);
-  opacity: 1;
+  color: var(--h-text-color);
 }
 
 h1 {
-  --h-font: var(--font-h1);
-  --h-text-color: var(--h1-text-color);
-  --h-blockquote-text-color: var(--h1-blockquote-text-color);
-  font-size: 3em;
-  /* font-size: 2.25em; */
-  border-bottom: 2px solid var(--h1-text-color);
-  padding-bottom: 0.3em;
-  text-shadow:
-    2.5px 2.5px 0px var(--pre-bg),
-    4px 4px 0px var(--pre-label-light-pink);
+  font-size: 38px;
+  /* color: var(--h1-text-color); */
 }
-
+/* h1:hover,
+h2:hover,
+h3:hover,
+h4:hover,
+h5:hover,
+h6:hover {
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.25),
+    0 10px 10px rgba(0, 0, 0, 0.22);
+} */
 h2 {
-  --h-text-color: var(--h2-text-color);
-  --h-blockquote-text-color: var(--h2-blockquote-text-color);
-
-  font-size: 2em;
+  font-size: 34px;
   border-bottom: 1.5px solid var(--h2-text-color);
-  padding-bottom: 0.3em;
+  /* color: var(--h2-text-color); */
+
+  border: 0;
+  border-radius: 6px;
 }
 
 h3 {
-  --h-text-color: var(--h3-text-color);
-  --h-blockquote-text-color: var(--h3-blockquote-text-color);
-
-  font-size: 1.5em;
+  font-size: 28px;
+  /* color: var(--h3-text-color); */
+  border: 0;
+  border-radius: 4px;
 }
 
 h4 {
-  --h-text-color: var(--h4-text-color);
-  /* -webkit-text-stroke: 1px var(--main-text-color); ♠︎ 외곽선 적용 */
-  --h-blockquote-text-color: var(--h4-blockquote-text-color);
+  font-size: 26px;
+  /* color: var(--h4-text-color); */
 
-  font-size: 1.25em;
+  border: 0;
+  border-radius: 3px;
 }
 h5 {
-  --h-text-color: var(--h5-text-color);
-  --h-blockquote-text-color: var(--h5-blockquote-text-color);
-
-  font-size: 1.1em;
+  font-size: 24px;
+  /* color: var(--h5-text-color); */
+  border: 0;
+  border-radius: 3px;
 }
 h6 {
-  font-size: 1em;
-  --h-text-color: var(--h6-text-color);
-  --h-blockquote-text-color: var(--h6-blockquote-text-color);
-
-  /* text-transform: uppercase; */
+  font-size: 22px;
+  /* color: var(--h6-text-color); */
+  border: 0;
   letter-spacing: 1px;
+  border-radius: 2px;
 }
 
 /* 
@@ -331,10 +884,9 @@ a {
   border-bottom: 1px solid transparent;
   transition: all 0.2s ease-in-out;
   font-weight: bold;
-  font-family: var(--font-a);
-  --post-text-color: var(--a-text-color);
+  /* --post-text-color: var(--a-text-color); */
   --post-bg: var(--bg-color);
-  --post-font: var(--font-a);
+  /* --post-font: var(--font-h); */
 }
 
 a:hover {
@@ -347,76 +899,28 @@ a:visited {
   --a-text-color: var(--a-visited-text-color);
 }
 
+strong p {
+  font-family: var(--font-body);
+}
+
 strong {
-  --strong-text-border: var(--post-text-color);
-  --strong-text-color: var(--post-bg);
+  /* --strong-text-border: var(--post-text-color); */
+  /* 원래 이 줄은 var(--post-bg)를 가리켜 색이 적용되지 않았다.
+     굵은 글씨를 orange로 보이게 하려고 값을 팔레트 변수로 바꾸고 color를 켰다. */
+  /* --strong-text-color: var(--gm-orange); */
 
   color: var(--strong-text-color);
-  /* 3px */
-  /* text-shadow:
-    -3px 0 var(--strong-text-border),
-    3px 0 var(--strong-text-border),
-    0 -3px var(--strong-text-border),
-    0 3px var(--strong-text-border),
-    -2.1px -2.1px var(--strong-text-border),
-    2.1px -2.1px var(--strong-text-border),
-    -2.1px 2.1px var(--strong-text-border),
-    2.1px 2.1px var(--strong-text-border),
-    -2.8px -1px var(--strong-text-border),
-    -2.8px 1px var(--strong-text-border),
-    2.8px -1px var(--strong-text-border),
-    2.8px 1px var(--strong-text-border),
-    -1px -2.8px var(--strong-text-border),
-    1px -2.8px var(--strong-text-border),
-    -1px 2.8px var(--strong-text-border),
-    1px 2.8px var(--strong-text-border); */
-  text-shadow:
-  /* 상하좌우 메인 4방향 (2px) */
-    -2px 0 var(--strong-text-border),
-    2px 0 var(--strong-text-border),
-    0 -2px var(--strong-text-border),
-    0 2px var(--strong-text-border),
-    /* 대각선 4방향 (정확한 원형을 위해 1.4px로 보정) */ -1.4px -1.4px
-      var(--strong-text-border),
-    1.4px -1.4px var(--strong-text-border),
-    -1.4px 1.4px var(--strong-text-border),
-    1.4px 1.4px var(--strong-text-border),
-    -1.8px -0.7px var(--strong-text-border),
-    1.8px -0.7px var(--strong-text-border),
-    -1.8px 0.7px var(--strong-text-border),
-    1.8px 0.7px var(--strong-text-border),
-    -0.7px -1.2px var(--strong-text-border),
-    0.7px -1.2px var(--strong-text-border),
-    -0.7px 1.2px var(--strong-text-border),
-    0.7px 1.2px var(--strong-text-border);
-
-  margin: 0 2px 0 2px;
+  font-weight: 900;
 }
 
 strong code {
   /* --strong-text-border: var(--code-text-color); */
   color: var(--code-text-color);
   font-weight: 900;
-  font-size: large;
+
+  /* font-size: large; */
   text-shadow: 0 0 0 black;
-  border: 2px solid var(--code-border-color);
-  /* text-shadow:
-    -3px 0 var(--strong-text-border),
-    3px 0 var(--strong-text-border),
-    0 -3px var(--strong-text-border),
-    0 3px var(--strong-text-border),
-    -2.1px -2.1px var(--strong-text-border),
-    2.1px -2.1px var(--strong-text-border),
-    -2.1px 2.1px var(--strong-text-border),
-    2.1px 2.1px var(--strong-text-border),
-    -2.8px -1px var(--strong-text-border),
-    -2.8px 1px var(--strong-text-border),
-    2.8px -1px var(--strong-text-border),
-    2.8px 1px var(--strong-text-border),
-    -1px -2.8px var(--strong-text-border),
-    1px -2.8px var(--strong-text-border),
-    -1px 2.8px var(--strong-text-border),
-    1px 2.8px var(--strong-text-border); */
+  border: 1.6px solid var(--gm-white-1);
 }
 
 blockquote strong {
@@ -436,21 +940,23 @@ tbody tr:nth-child(odd) strong {
 
 em {
   font-style: italic;
-  opacity: 0.8;
+
   /* color: #d0c29b; */
   /* color: #c1c0ab; */
-
-  --em-text-color: var(--post-text-color);
+  /* font-family: var(--font-body); */
+  /* --em-text-color: var(--text-color-1); */
   --post-text-color: var(--em-text-color);
   --post-bg: var(--bg-color);
-  font-weight: bold;
+  /* font-weight: bold; */
   /* font-family: gugi; */
   /* --font-em: var(--post-font); */
-  font-family: var(--font-em);
+  /* font-family: var(--font-em); */
+  /* 기울임을 magenta로 (원래는 color가 없어 상속) */
+  /* color: var(--post-text-color); */
 }
-em:not(strong em, ul em, ol em, table em, blockquote em) {
+/* em:not(strong em, ul em, ol em, table em, blockquote em) {
   --post-text-color: var(--i-text-color);
-}
+} */
 /* em:not(h1 em, h2 em, h3 em, h4 em, h5 em, h6 em, ) {
   --post-font: var(--font-i);
 } */
@@ -468,459 +974,161 @@ del {
  * ==========================================
  */
 
-/* 외각선/strong으로 */
-/* code {
-  background-color: transparent;
-  color: var(--code-text-color);
-  padding: 0.2em 0.4em;
-  font-size: 1em;
-  text-align: center;
-  font-weight: 700;
-  font-family: 바른공군체;
-  text-shadow:
-    -3px 0 var(--code-border-color),
-    3px 0 var(--code-border-color),
-    0 -3px var(--code-border-color),
-    0 3px var(--code-border-color),
-    -2.1px -2.1px var(--code-border-color),
-    2.1px -2.1px var(--code-border-color),
-    -2.1px 2.1px var(--code-border-color),
-    2.1px 2.1px var(--code-border-color),
-    -2.8px -1px var(--code-border-color),
-    -2.8px 1px var(--code-border-color),
-    2.8px -1px var(--code-border-color),
-    2.8px 1px var(--code-border-color),
-    -1px -2.8px var(--code-border-color),
-    1px -2.8px var(--code-border-color),
-    -1px 2.8px var(--code-border-color),
-    1px 2.8px var(--code-border-color);
-  border: 0;
-  opacity: 0.9;
-} */
 code {
   background-color: var(--code-bg);
   color: var(--code-text-color);
   border: 1.5px solid var(--code-border-color);
-  border-radius: 4px;
-  font-weight: bold;
   font-family: var(--font-code);
-  opacity: 0.8;
-  /* background-color: #5b786d; */
-  /* background-color: #c1c0ab; */
-  /* background-color: var(--code-bg); */
-  /* color: #5b786d; */
-  /* color: #d0c29b; */
-  /* border-radius: 4px; */
-  /* font-family:
-    "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace; */
-  /* font-family: gasoek one; */
-  /* border: 1px solid var(--code-border-color); */
-  /* -webkit-text-stroke: 0.8px var(--code-border-color); */
+  border: 4px;
+  font-weight: bold;
+  /* font-family: var(--font-code); */
 }
 
 pre {
+  width: auto;
   position: relative;
-  background-color: var(--pre-bg);
-  /* background-color: var(--code-bg); */
-  border: 1px solid var(--pre-border-color);
-
   padding: 1.2em;
   overflow-x: auto;
+  font-weight: bold;
+
   line-height: 1.5;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
   border-radius: 10px;
+  /* font-size: 19px; */
+  background: var(--pre-bg);
+  /* background: linear-gradient(
+    317deg,
+    rgba(38, 38, 38, 1) 30%,
+    rgba(56, 56, 56, 1) 92%
+  ); */
+  /* 입체감 그림자: 밝은 하이라이트는 gm-bright-white(저투명), 어두운 면은 bg-dim 계열 */
+  box-shadow:
+    /* inset 0 10px 20px -35px #ddc7a1cc,
+    inset 10px 0 20px -35px #ddc7a1cc,
+    inset 0 50px 50px -50px #141617ae,
+    inset 30px 0 30px -30px #141617ae,
+    inset -20px -20px 30px -12px #141617,
+    inset -8px -8px 10px -10px #0e1011, */
+    0 1px 3px rgba(0, 0, 0, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.24);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border-radius: 8px;
+}
+pre:hover {
+  box-shadow:
+    /* inset -20px -20px 30px -12px #141617, */
+    0 14px 28px rgba(0, 0, 0, 0.45),
+    0 10px 10px rgba(0, 0, 0, 0.4);
 }
 
 pre code {
-  background: transparent;
   color: var(--pre-text-color);
   padding: 0;
-  font-weight: normal;
-  -webkit-text-stroke: 0;
-  font-family: var(--font-pre);
+  font-weight: bold;
 
-  font-size: 0.8em;
-  border: 0;
-  border-radius: 10px;
-  text-shadow: 0 0 0 transparent;
+  /* font-family: var(--font-pre); */
+
+  font-size: 15px;
 }
 pre::before,
 pre::after {
   position: absolute;
   top: 10px;
   right: 12px;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: bold;
   padding: 2px 6px;
   border-radius: 3px;
   opacity: 0.9;
   z-index: 10;
+  /* 언어 라벨 글자: orange 포인트 */
+  color: var(--gm-white);
+  /* color: rgb(8, 8, 8); */
+  /* -webkit-text-stroke: 0.6px var(--code-text-color-1);
+  paint-order: stroke fill; */
+
+  /* background: radial-gradient(
+    circle,
+    var(--gm-bg-dim) 20%,
+    var(--gm-bg-2) 100%
+  ); */
+  background-color: var(--code-bg-2);
+
+  border-radius: 4px;
+  box-shadow:
+    inset 0 1px 1px -1px #ddc7a180,
+    inset 0 30px 30px -30px rgba(221, 199, 161, 0.08),
+    inset 13px 0 20px -20px rgba(221, 199, 161, 0.08),
+    inset 1px 0 1px -1px #ddc7a180,
+    inset -5px -5px 5px -5px var(--code-bg-2),
+    7px 7px 7px -7px #000000;
+  /* box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.24); */
+  /* border: 0.05px solid rgb(120, 120, 120); */
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-pre::before {
-  content: "Source";
-  right: 61px;
-  color: var(--pre-label-light);
-  background-color: var(--pre-label-dark);
-  border: 1px solid var(--pre-label-light);
-}
 pre::after {
   content: "Code";
-  color: var(--pre-label-dark);
-  background-color: var(--pre-label-light);
-  border: 1px solid var(--pre-label-light);
 }
-.lable-light-pink {
-  color: var(--pre-label-dark);
-  background-color: var(--pre-label-light-pink);
-  border: 1px solid var(--pre-label-dark);
-}
-.label-dark-pink {
-  color: var(--pre-label-light-pink);
-  background-color: var(--pre-label-dark);
-  border: 1px solid var(--pre-label-light-pink);
-}
-.lable-light-blue {
-  color: var(--pre-label-dark);
-  background-color: var(--pre-label-light-blue);
-  border: 1px solid var(--pre-label-dark);
-}
-.label-dark-blue {
-  color: var(--pre-label-light-blue);
-  background-color: var(--pre-label-dark);
-  border: 1px solid var(--pre-label-light-blue);
-}
-.lable-light-purple {
-  color: var(--pre-label-dark);
-  background-color: var(--pre-label-light-purple);
-  border: 1px solid var(--pre-label-dark);
-}
-.label-dark-purple {
-  color: var(--pre-label-light-purple);
-  background-color: var(--pre-label-dark);
-  border: 1px solid var(--pre-label-light-purple);
-}
-/* Extension-specific code blocks styling (Left border highlight) */
-/* pre code.language-javascript,
-pre code.language-js,
-pre code.language-ts {
-  border-left: 3px solid var(--pre-text-color);
-  padding-left: 10px;
-}
-pre code.language-python,
-pre code.language-py {
-  border-left: 3px solid var(--pre-text-color);
-  padding-left: 10px;
-}
-pre code.language-html,
-pre code.language-css {
-  border-left: 3px solid var(--pre-text-color);
-  padding-left: 10px;
-}
-pre code.language-json {
-  border-left: 3px solid var(--pre-text-color);
-  padding-left: 10px;
-}
-pre code.language-bash,
-pre code.language-sh {
-  border-left: 3px solid var(--pre-text-color);
-  padding-left: 10px;
-} */
-
-/* pre:has(code.language-javascript)::before,
-pre:has(code.language-js)::before {
-  content: "JS";
-  right: 102px;
-
-  color: var(--pre-label-dark);
-  background-color: var(--pre-label-light-blue);
-  border: 1px solid var(--pre-label-dark);
-}
-
-pre:has(code.language-javascript)::after,
-pre:has(code.language-js)::after {
-  content: "JavaScript";
-
-  color: var(--pre-label-light-blue);
-  background-color: var(--pre-label-dark);
-  border: 1px solid var(--pre-label-light-blue);
-}
-
-pre:has(code.language-typescript)::before,
-pre:has(code.language-ts)::before {
-  content: "TS";
-  right: 102px;
-
-  color: var(--pre-label-dark);
-  background-color: var(--pre-label-light-purple);
-  border: 1px solid var(--pre-label-dark);
-}
-
-pre:has(code.language-typescript)::after,
-pre:has(code.language-ts)::after {
-  content: "TypeScript";
-
-  color: var(--pre-label-light-purple);
-  background-color: var(--pre-label-dark);
-  border: 1px solid var(--pre-label-light-purple);
-}
-
-pre:has(code.language-python)::before,
-pre:has(code.language-py)::before {
-  content: "Python";
-}
-
-
-pre:has(code.language-html)::before {
-  content: "HTML";
-}
-
-pre:has(code.language-css)::before {
-  content: "CSS";
-}
-
-pre:has(code.language-json)::before {
-  content: "JSON";
-}
-
-pre:has(code.language-bash)::before,
-pre:has(code.language-sh)::before {
-  content: "bash";
-}
-
-pre:has(code.language-markdown)::before,
-pre:has(code.language-md)::before {
-  content: "Markdown";
-}
-
-pre:has(code.language-txt)::before {
-  content: "Text";
-}
-
-pre:has(code.language-swift)::before {
-  content: "Swift";
-}
-
-pre:has(code.language-mysql)::before {
-  content: "MYSQL";
-} */
 
 pre code .token.function {
   /* color:  */
 }
 
-/* 🟨 1. JavaScript (Web + JavaScript) */
-pre:has(code.language-javascript)::before,
-pre:has(code.language-js)::before {
-  content: "Web";
-  right: 103px;
-  color: var(--pre-label-dark);
-  background-color: var(--pre-label-light-blue);
-  border: 1px solid var(--pre-label-light-blue);
-}
 pre:has(code.language-javascript)::after,
 pre:has(code.language-js)::after {
   content: "JavaScript";
-  color: var(--pre-label-light-blue);
-  background-color: var(--pre-label-dark);
-  border: 1px solid var(--pre-label-light-blue);
 }
 
-/* 🟦 2. TypeScript (Web + TypeScript) */
-pre:has(code.language-typescript)::before,
-pre:has(code.language-ts)::before {
-  content: "Web";
-  right: 103px;
-  color: var(--pre-label-dark);
-  background-color: var(--pre-label-light-blue);
-  border: 1px solid var(--pre-label-light-blue);
-}
 pre:has(code.language-typescript)::after,
 pre:has(code.language-ts)::after {
   content: "TypeScript";
-  color: var(--pre-label-light-blue);
-  background-color: var(--pre-label-dark-blue);
-  border: 1px solid var(--pre-label-light-blue);
 }
 
-/* 🟪 3. Python (Backend + Python) */
-pre:has(code.language-python)::before,
-pre:has(code.language-py)::before {
-  content: "Backend";
-  right: 74px;
-  color: var(--pre-label-light-blue);
-  background-color: var(--pre-label-dark);
-  border: 1px solid var(--pre-label-light-blue);
-}
 pre:has(code.language-python)::after,
 pre:has(code.language-py)::after {
   content: "Python";
-  color: var(--pre-label-dark);
-  background-color: var(--pre-label-light-blue);
-  border: 1px solid var(--pre-label-light-blue);
 }
 
-/* 🩷 4. Swift (iOS + Swift) */
-pre:has(code.language-swift)::before {
-  content: "iOS";
-  right: 67px;
-  color: var(--pre-label-light-pink);
-  background-color: var(--pre-label-dark);
-  border: 1px solid var(--pre-label-light-pink);
-}
 pre:has(code.language-swift)::after {
   content: "Swift";
-  color: var(--pre-label-dark);
-  background-color: var(--pre-label-light-pink);
-  border: 1px solid var(--pre-label-light-pink);
 }
 
-/* 💎 5. MySQL (Database + MySQL) */
-pre:has(code.language-mysql)::before,
-pre:has(code.language-sql)::before {
-  content: "Database";
-  right: 67px;
-  color: var(--pre-label-dark);
-  background-color: var(--pre-label-light-purple);
-  border: 1px solid var(--pre-label-light-purple);
-}
 pre:has(code.language-mysql)::after,
 pre:has(code.language-sql)::after {
   content: "MySQL";
-  color: var(--pre-label-light-purple);
-  background-color: var(--pre-label-dark);
-  border: 1px solid var(--pre-label-light-purple);
 }
 
-/* 🟢 6. JSON (Data + JSON) */
-pre:has(code.language-json)::before {
-  content: "Data";
-  right: 60px;
-  color: var(--pre-label-dark);
-  background-color: var(--pre-label-light-purple);
-  border: 1px solid var(--pre-label-light-purple);
-}
 pre:has(code.language-json)::after {
   content: "JSON";
-  color: var(--pre-label-light-purple);
-  background-color: var(--pre-label-dark);
-  border: 1px solid var(--pre-label-light-purple);
 }
 
-/* 📜 7. Markdown (Doc + Markdown) */
-pre:has(code.language-markdown)::before,
-pre:has(code.language-md)::before {
-  content: "Doc";
-  right: 89px;
-  color: var(--pre-label-dark);
-  background-color: var(--pre-label-light);
-  border: 1px solid var(--pre-label-light);
-}
 pre:has(code.language-markdown)::after,
 pre:has(code.language-md)::after {
   content: "Markdown";
-  color: var(--pre-label-light);
-  background-color: var(--pre-label-dark);
-  border: 1px solid var(--pre-label-light);
 }
 
-/* ⚪ 8. TXT / Plaintext (Text + Plaintext) */
-pre:has(code.language-plaintext)::before,
-pre:has(code.language-txt)::before {
-  content: "Text";
-  right: 52px;
-  color: var(--pre-label-light);
-  background-color: var(--pre-label-dark);
-  border: 1px solid var(--pre-label-light);
-}
 pre:has(code.language-plaintext)::after,
 pre:has(code.language-txt)::after {
   content: "TXT";
-  color: var(--pre-label-dark);
-  background-color: var(--pre-label-light);
-  border: 1px solid var(--pre-label-light);
 }
 
-/* 🟧 9. HTML (Markup + HTML) */
-pre:has(code.language-html)::before {
-  content: "Markup";
-  right: 60px;
-
-  color: var(--pre-label-dark);
-  background-color: var(--pre-label-light-pink);
-  border: 1px solid var(--pre-label-light-pink);
-
-  /* color: var(--pre-label-light-pink);
-  background-color: var(--pre-label-dark);
-  border: 1px solid var(--pre-label-light-pink); */
-}
 pre:has(code.language-html)::after {
   content: "HTML";
-
-  /* color: var(--pre-label-dark);
-  background-color: var(--pre-label-light-pink);
-  border: 1px solid var(--pre-label-light-pink); */
-
-  color: var(--pre-label-light-pink);
-  background-color: var(--pre-label-dark);
-  border: 1px solid var(--pre-label-light-pink);
 }
 
-/* 🎨 10. CSS (Style + CSS) */
-pre:has(code.language-css)::before {
-  content: "Style";
-  right: 52px;
-  color: var(--pre-label-light-purple);
-  background-color: var(--pre-label-dark);
-  border: 1px solid var(--pre-label-light-purple);
-}
 pre:has(code.language-css)::after {
   content: "CSS";
-  color: var(--pre-label-dark);
-  background-color: var(--pre-label-light-purple);
-  border: 1px solid var(--pre-label-light-purple);
 }
 
-/* 💻 11. Bash / Shell (CLI + Bash) */
-pre:has(code.language-bash)::before,
-pre:has(code.language-sh)::before {
-  /* content: "CLI"; */
-  content: "Terminal";
-  right: 60px;
-  /* color: var(--pre-label-light);
-  background-color: var(--pre-label-dark);
-  border: 1px solid var(--pre-label-light); */
-  color: var(--pre-label-dark);
-  background-color: var(--pre-label-light);
-  border: 1px solid var(--pre-label-light);
-}
 pre:has(code.language-bash)::after,
 pre:has(code.language-sh)::after {
   content: "Bash";
-  /* color: var(--pre-label-dark);
-  background-color: var(--pre-label-light);
-  border: 1px solid var(--pre-label-light); */
-  color: var(--pre-label-light);
-  background-color: var(--pre-label-dark);
-  border: 1px solid var(--pre-label-light);
-}
-
-/* ⚙️ 12. C (System + C) */
-pre:has(code.language-c)::before {
-  content: "System";
-  right: 38px; /* 'C' 라는 한 글자 길이에 딱 맞게 조절된 여백 */
-
-  color: var(--pre-label-light-pink);
-  background-color: var(--pre-label-dark);
-  border: 1px solid var(--pre-label-light-pink);
 }
 
 pre:has(code.language-c)::after {
   content: "C";
-
-  color: var(--pre-label-dark);
-  background-color: var(--pre-label-light-pink);
-  border: 1px solid var(--pre-label-light-pink);
 }
 
 /* 
@@ -933,18 +1141,13 @@ blockquote {
   padding: 0.8em 1.2em;
   border-radius: 0 10px 10px 0;
   font-style: italic;
-  /* opacity: 0.9; */
+  font-size: 15px;
+
   /* border: 1px solid #787c49; */
   background-color: var(--blockquote-bg);
   color: var(--blockquote-text-color);
   border: 1px solid var(--blockquote-border-color);
   border-left: 5px solid var(--blockquote-border-left);
-  font-weight: 900;
-  /* font-size: 18px; */
-  /* font-family: 나눔손글씨 바른히피; */
-  /* font-family: 리디바탕; */
-  /* font-family: gasoek one; */
-  font-family: var(--font-blockquote);
 }
 blockquote p {
   --post-text-color: var(--blockquote-text-color);
@@ -958,7 +1161,6 @@ blockquote p:last-child {
 }
 
 blockquote :is(h1, h2, h3, h1 strong, h2 strong, h3 strong, h2 em, h3 em) {
-  font-family: var(--font-h1);
   text-shadow:
     2.5px 2.5px 0px var(--h-blockquote-text-shadow-secode),
     5px 5px 0px var(--h-blockquote-text-shadow-third);
@@ -968,7 +1170,6 @@ blockquote :is(h1, h2, h3, h1 strong, h2 strong, h3 strong, h2 em, h3 em) {
 
 blockquote
   :is(h4, h5, h6, h4 strong, h5 strong, h6 strong, h4 em, h5 em, h6 em) {
-  font-family: var(--font-h1);
   text-shadow:
     2px 2px 0px var(--h-blockquote-text-shadow-secode),
     4.5px 4.5px 0px var(--h-blockquote-text-shadow-third);
@@ -1010,6 +1211,8 @@ blockquote ol ol ol ol {
 
 ul,
 ol {
+  font-family: var(--font-body);
+
   padding-left: 2em;
   margin-bottom: 1.2em;
   color: var(--li-text-color);
@@ -1018,13 +1221,6 @@ ol {
   z-index: 1;
   position: relative;
   font-weight: bold;
-  font-family: var(--font-li);
-}
-
-ol p {
-  color: var(--li-text-color);
-  --post-text-color: var(--li-text-color);
-  --post-bg: var(--bg-color);
 }
 
 ul {
@@ -1085,7 +1281,7 @@ ol li {
 }
 
 ul > li::before {
-  content: "♠︎";
+  content: "•";
   /* font-weight: bold; */
 
   position: absolute;
@@ -1101,18 +1297,18 @@ ul ul > li::before {
   /* content: "♢";
   font-weight: 900; */
 
-  content: "♦︎";
+  content: "‣";
   /* font-weight: bold; */
 }
 ul ul ul > li::before {
-  content: "♣︎";
+  content: "-";
   /* font-weight: bold; */
 }
 ul ul ul ul > li::before {
   /* content: "♡";
   font-weight: 900; */
 
-  content: "♥︎";
+  content: "·";
   /* font-weight: bold; */
 }
 
@@ -1133,6 +1329,8 @@ ol ol ol {
 }
 
 li {
+  font-family: var(--font-body);
+
   margin-bottom: 0.4em;
   position: relative;
   z-index: 2;
@@ -1172,121 +1370,116 @@ input[type="checkbox"] {
  * ==========================================
  */
 table {
+  font-family: var(--font-body);
+
   /* border-collapse: collapse; */
-  /* border: 1px soild #5e5f8b; */
-  width: 100%;
-  margin: 2em 0;
-  font-size: 0.95em;
-  font-weight: 600;
+  width: auto;
+  height: auto;
+  overflow-x: auto;
+
+  margin: 1em 0;
+  font-size: 13px;
+  /* font-weight: 600; */
   border-radius: 10px;
-  overflow: hidden;
+  /* overflow: hidden; */
+
   /* border: 0; */
   /* box-shadow: 0 0 0 1px var(--border-color); */
 }
 
-/* tr {
+tr {
   border-radius: 10px;
-  border: 1px soild #5e5f8b;
-} */
+  border: 1px soild var(--gm-white-1);
+}
 thead {
-  --t-bg: var(--t-head-bg);
+  text-align: center;
+  font-size: 16px;
+  border-top: 0;
+  --t-bg: var(--gm-bg-1);
+  /* --t-bg: var(--t-head-bg); */
   --t-text-color: var(--t-head-text-color);
+  /* overflow: scroll; */
+  border: 1px solid var(--gm-white-1);
 }
 
 th,
 td {
-  /* border: 1px solid var(--border-color); */
-  /* border-radius: 10px; */
-  padding: 0.8em 1em;
+  /* border: 1px solid var(--border-color);
+  border-radius: 10px; */
+  /* padding: 0.4em 0.7em; */
+  padding: 8px 12px;
+  overflow: scroll;
   text-align: left;
-  background-color: var(--t-bg);
+  /* background-color: var(--t-bg); */
   color: var(--t-text-color);
   --post-text-color: var(--t-text-color);
-  --post-bg: var(--t-bg);
-  /* font-weight: bold;
-  font-family: gugi; */
+  /* --post-bg: var(--t-bg); */
+  --t-bg: var(--gm-bg-1);
+  /* border-collapse: collapse; */
 }
 
 th {
-  font-weight: 700;
+  /* font-weight: 700; */
   /* color: var(--accent-1); */
+  color: var(--gm-white-1);
   text-transform: uppercase;
-  font-size: 0.9em;
+  /* font-size: 0.9em; */
   letter-spacing: 0.5px;
 }
-
-tbody tr:nth-child(even) {
-  --t-bg: var(--t-even-bg);
-  /* opacity: 0.6; */
-  /* color: #42401d; */
-}
-tbody tr:nth-child(odd) {
-  --t-bg: var(--t-odd-bg);
-  /* opacity: 0.6; */
-  /* color: #42401d; */
+.vscode-markdown-preview table {
+  border: 1px solid var(--gm-white-1);
 }
 
-tbody tr:hover {
-  --t-bg: var(--t-hover-bg);
-  --t-text-color: var(--t-hover-text-color);
-  transition: background-color 0.2s;
-  --post-text-color: var(--t-text-color);
-  --post-bg: var(--t-bg);
+.vscode-markdown-preview table th,
+.vscode-markdown-preview table td {
+  /* 2. 가로줄과 세로(열)줄 모두 넣기 */
+  border: 1px solid #282828;
+  padding: 8px 12px;
+  text-align: left;
+  border: 1px solid var(--gm-white-1);
 }
 
-/* 
- * ==========================================
- * 8. Media & Misc
- * ==========================================
- */
-img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  margin: 1em 0;
+/* 마크다운 내부의 모든 표에 강제로 테두리 넣기 */
+
+/* 본문 영역(예: .entry-content 또는 .markdown-body) 안의 table 지정 */
+.entry-content table {
+  border: 1px solid var(--gm-white-2);
 }
 
-hr {
-  background-color: var(--hr);
-  border: none;
-  /* border-top: 2px dashed var(--hr); */
-  margin: 2.5em 0;
-  opacity: 0.7;
+/* 1. 표 전체 설정 (모서리 둥글게) */
+table {
+  box-sizing: border-box !important;
+  border-collapse: separate !important; /* 중요: collapse를 separate로 변경 */
+  border-spacing: 0 !important; /* 셀 사이의 간격을 0으로 설정 */
+  border: 2px solid var(--gm-li-white-2) !important; /* 바깥쪽 가장자리 테두리 선 */
+  border-radius: 8px !important; /* 원하는 모서리 둥글기 값 설정 */
+  overflow: hidden !important; /* 튀어나오는 내부 셀 잘라내기 */
+  margin: 4px !important; /* 잘림 방지용 바깥 여백 */
 }
 
-kbd {
-  background-color: var(--code-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  box-shadow: 0 2px 0 var(--border-color);
-  color: var(--main-text-color);
-  font-family: inherit;
-  font-size: 0.85em;
-  padding: 0.2em 0.5em;
+/* 2. 안쪽 행과 열 내부 선 설정 */
+table th,
+table td {
+  border-right: 1px solid var(--gm-li-white-2) !important; /* 오른쪽 세로선 */
+  border-top: 0px !important;
+  border-left: 0px !important;
+  border-bottom: 1px solid var(--gm-li-white-2) !important; /* 아래쪽 가로선 */
+  padding: 8px !important;
 }
 
-/* 
- * ==========================================
- * 9. Scrollbar Customization
- * ==========================================
- */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+/* 3. 가장 오른쪽 열과 가장 아래쪽 행의 불필요한 안쪽 선 제거 */
+table th:last-child,
+table td:last-child {
+  border-right: none !important; /* 맨 오른쪽 세로선 제거 (바깥 테두리와 겹침 방지) */
+}
+table tr:last-child td {
+  border-bottom: none !important; /* 맨 아래쪽 가로선 제거 (바깥 테두리와 겹침 방지) */
 }
 
-::-webkit-scrollbar-track {
-  /* background: var(--bg-color); */
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--border-color);
-  border-radius: 4px;
-  /* border: 2px solid var(--bg-color); */
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--selection-bg);
+/* 4. 호버(Hover) 현상 완벽 방지 */
+table tr:hover,
+table tr:hover td,
+table tr:hover th {
+  background-color: var(--gm-bg-1) !important;
+  transition-duration: 0.3s;
 }
